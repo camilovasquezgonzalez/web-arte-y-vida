@@ -1,0 +1,496 @@
+---
+/**
+ * Catastro de elencos y shows · Reactivemos el Teatro 2027
+ * Se genera en el servidor en cada visita para entregar la "ficha" antispam con la hora actual.
+ */
+import Layout from '../layouts/Layout.astro';
+import {
+  CANALES,
+  DISCIPLINAS,
+  DISPONIBILIDAD,
+  FORM_ID,
+  MAX,
+  ORIGENES,
+  PUBLICOS,
+  REGIONES,
+} from '../lib/forms/catastro-elencos';
+import { createFormToken, HONEYPOT_FIELD, TOKEN_FIELD } from '../lib/forms/antispam';
+import { getFormsConfig } from '../lib/forms/config.server';
+
+export const prerender = false;
+
+const config = getFormsConfig();
+const available = Boolean(config.secret && (config.appsScriptUrl || config.useLocalFile));
+const token = available ? createFormToken(FORM_ID, config.secret!) : '';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const estado = Astro.url.searchParams.get('estado');
+const statusMessages: Record<string, { tone: 'ok' | 'error'; text: string }> = {
+  enviado: { tone: 'ok', text: '¡Gracias! Recibimos tu propuesta. El equipo la revisará y te contactaremos si avanza a evaluación.' },
+  revisar: { tone: 'error', text: 'Faltan datos o hay campos con errores. Revisa el formulario y vuelve a enviarlo.' },
+  error: { tone: 'error', text: 'No pudimos guardar tu propuesta. Inténtalo más tarde o escríbenos a corpo@arteyvida.cl.' },
+};
+const status = estado ? statusMessages[estado] : undefined;
+
+const input =
+  'form-control w-full rounded-2xl border border-brand-white/15 bg-brand-bg/80 px-4 py-3 text-base text-brand-white placeholder:text-brand-white/35 transition-colors';
+const label = 'block text-sm font-semibold text-brand-white';
+const hint = 'mt-1 text-xs leading-relaxed text-brand-white/55';
+const errorCls = 'field-error mt-2 text-sm font-medium text-brand-primary';
+const legend = 'font-display text-2xl font-semibold text-brand-white md:text-3xl';
+const choice =
+  'choice flex cursor-pointer items-center gap-3 rounded-2xl border border-brand-white/15 bg-brand-bg/60 px-4 py-3 text-sm text-brand-white/85 transition-colors hover:border-brand-white/35';
+const req = '<span class="text-brand-accent" aria-hidden="true">*</span>';
+---
+
+<Layout
+  title="Catastro de elencos · Reactivemos el Teatro 2027"
+  description="Postula tu obra, concierto o show a la temporada 2027 de Reactivemos el Teatro en el Teatro Municipal de Coelemu."
+>
+  <section class="bg-brand-bg pb-12 pt-20 text-brand-white lg:pb-16 lg:pt-24">
+    <div class="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-14">
+      <div class="space-y-5 lg:col-span-7">
+        <p class="text-xs font-black uppercase tracking-[0.3em] text-brand-secondary">Reactivemos el Teatro · Temporada 2027</p>
+        <h1 class="text-3xl font-black leading-tight sm:text-4xl md:text-5xl">Catastro de elencos y shows.</h1>
+        <p class="max-w-3xl text-base leading-relaxed text-brand-white/75 md:text-lg">
+          Estamos armando la programación 2027 del Teatro Municipal de Coelemu: <strong class="text-brand-white">37 funciones gratuitas,
+          los viernes de marzo a diciembre</strong>. Si tienes una obra, concierto, espectáculo de danza, títeres, cine o una charla,
+          cuéntanos de tu propuesta.
+        </p>
+      </div>
+      <aside class="card-premium space-y-4 p-7 lg:col-span-5 lg:rounded-3xl">
+        <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-accent">Antes de empezar</p>
+        <ul class="space-y-3 text-sm leading-relaxed text-brand-white/75">
+          <li>Completar el formulario toma unos 10 minutos.</li>
+          <li>Ten a mano un enlace a un video del show y, si tienes, tu dossier o rider técnico.</li>
+          <li>Inscribirse no asegura una fecha: el equipo revisa cada propuesta según calidad, pertinencia y factibilidad.</li>
+          <li>Los campos marcados con <span class="text-brand-accent">*</span> son obligatorios.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="formulario" class="scroll-mt-24 bg-brand-white/5 py-14 text-brand-white lg:py-20">
+    <div class="mx-auto max-w-[880px] px-6 sm:px-10">
+      {status && (
+        <div
+          role="status"
+          class:list={[
+            'mb-10 rounded-3xl border p-6 text-base',
+            status.tone === 'ok' ? 'border-brand-secondary/50 bg-brand-secondary/10' : 'border-brand-primary/60 bg-brand-primary/10',
+          ]}
+        >
+          <p class="text-brand-white">{status.text}</p>
+        </div>
+      )}
+
+      {!available ? (
+        <div class="rounded-3xl border border-brand-white/15 bg-brand-bg/70 p-8">
+          <p class="text-brand-white">
+            El formulario no está disponible en este momento. Puedes enviarnos tu propuesta a
+            <a class="text-brand-accent underline-offset-4 hover:underline" href="mailto:corpo@arteyvida.cl">corpo@arteyvida.cl</a>.
+          </p>
+        </div>
+      ) : (
+        <>
+          <div id="form-success" class="hidden rounded-3xl border border-brand-secondary/50 bg-brand-secondary/10 p-8" tabindex="-1">
+            <p class="font-display text-2xl font-semibold text-brand-white">¡Gracias! Recibimos tu propuesta.</p>
+            <p class="mt-3 text-brand-white/75">
+              El equipo de Arte y Vida la revisará y te contactaremos si avanza a evaluación. Si tienes dudas, escríbenos a
+              <a class="text-brand-accent underline-offset-4 hover:underline" href="mailto:corpo@arteyvida.cl">corpo@arteyvida.cl</a>.
+            </p>
+            <a href="/catastro-elencos" class="mt-6 inline-block text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent hover:text-brand-white">Enviar otra propuesta</a>
+          </div>
+
+          <form id="catastro-form" method="post" action="/api/formularios/catastro-elencos" class="space-y-14" novalidate>
+            <input type="hidden" name={TOKEN_FIELD} value={token} />
+            <div class="hp-field" aria-hidden="true">
+              <label for={HONEYPOT_FIELD}>No completes este campo</label>
+              <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- 1. Quién postula -->
+            <fieldset class="space-y-6">
+              <legend class={legend}>1. Quién postula</legend>
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div class="md:col-span-2">
+                  <label for="artista" class={label}>Artista o compañía <Fragment set:html={req} /></label>
+                  <input id="artista" name="artista" type="text" required maxlength={MAX.artista} autocomplete="organization" class={input} />
+                  <p class={errorCls} data-error-for="artista"></p>
+                </div>
+                <div>
+                  <label for="contacto" class={label}>Nombre de la persona de contacto <Fragment set:html={req} /></label>
+                  <input id="contacto" name="contacto" type="text" required maxlength={MAX.contacto} autocomplete="name" class={input} />
+                  <p class={errorCls} data-error-for="contacto"></p>
+                </div>
+                <div>
+                  <label for="correo" class={label}>Correo <Fragment set:html={req} /></label>
+                  <input id="correo" name="correo" type="email" required maxlength={MAX.correo} autocomplete="email" class={input} />
+                  <p class={errorCls} data-error-for="correo"></p>
+                </div>
+                <div>
+                  <label for="telefono" class={label}>Teléfono <Fragment set:html={req} /></label>
+                  <input id="telefono" name="telefono" type="tel" required maxlength={MAX.telefono} autocomplete="tel" placeholder="+56 9 1234 5678" class={input} />
+                  <p class={errorCls} data-error-for="telefono"></p>
+                </div>
+                <div>
+                  <label for="comuna" class={label}>Comuna <Fragment set:html={req} /></label>
+                  <input id="comuna" name="comuna" type="text" required maxlength={MAX.comuna} autocomplete="address-level2" class={input} />
+                  <p class={errorCls} data-error-for="comuna"></p>
+                </div>
+                <div class="md:col-span-2">
+                  <label for="region" class={label}>Región <Fragment set:html={req} /></label>
+                  <select id="region" name="region" required class={input}>
+                    <option value="">Selecciona una región</option>
+                    {REGIONES.map((r) => <option value={r}>{r}</option>)}
+                  </select>
+                  <p class={errorCls} data-error-for="region"></p>
+                </div>
+              </div>
+
+              <fieldset>
+                <legend class={label}>Origen del elenco <Fragment set:html={req} /></legend>
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {ORIGENES.map((o) => (
+                    <label class={choice}><input type="radio" name="origen" value={o} required class="accent-brand-accent" /> {o}</label>
+                  ))}
+                </div>
+                <p class={errorCls} data-error-for="origen"></p>
+              </fieldset>
+            </fieldset>
+
+            <!-- 2. La propuesta -->
+            <fieldset class="space-y-6">
+              <legend class={legend}>2. La propuesta</legend>
+
+              <fieldset>
+                <legend class={label}>Disciplina <Fragment set:html={req} /></legend>
+                <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {DISCIPLINAS.map((d) => (
+                    <label class={choice}><input type="radio" name="disciplina" value={d} required class="accent-brand-accent" /> {d}</label>
+                  ))}
+                </div>
+                <p class={errorCls} data-error-for="disciplina"></p>
+                <div class="mt-4 hidden" data-show-when="disciplina=Otro">
+                  <label for="disciplinaOtra" class={label}>¿Cuál? <Fragment set:html={req} /></label>
+                  <input id="disciplinaOtra" name="disciplinaOtra" type="text" maxlength={MAX.disciplinaOtra} placeholder="Por ejemplo: circo, magia, narración oral" class={input} />
+                  <p class={errorCls} data-error-for="disciplinaOtra"></p>
+                </div>
+              </fieldset>
+
+              <div>
+                <label for="obra" class={label}>Nombre de la obra o show <Fragment set:html={req} /></label>
+                <input id="obra" name="obra" type="text" required maxlength={MAX.obra} class={input} />
+                <p class={errorCls} data-error-for="obra"></p>
+              </div>
+              <div>
+                <label for="descripcion" class={label}>Descripción breve <Fragment set:html={req} /></label>
+                <textarea id="descripcion" name="descripcion" rows="5" required maxlength={MAX.descripcion} class={input} aria-describedby="descripcion-hint"></textarea>
+                <p id="descripcion-hint" class={hint}>De qué trata, qué verá el público y qué hace especial a tu propuesta. Máximo {MAX.descripcion} caracteres.</p>
+                <p class={errorCls} data-error-for="descripcion"></p>
+              </div>
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                <div class="md:col-span-2">
+                  <label for="formato" class={label}>Formato <Fragment set:html={req} /></label>
+                  <input id="formato" name="formato" type="text" required maxlength={MAX.formato} placeholder="Obra de sala, concierto acústico, función de títeres…" class={input} />
+                  <p class={errorCls} data-error-for="formato"></p>
+                </div>
+                <div>
+                  <label for="duracion" class={label}>Duración (minutos) <Fragment set:html={req} /></label>
+                  <input id="duracion" name="duracion" type="number" inputmode="numeric" min="5" max="600" step="1" required class={input} />
+                  <p class={errorCls} data-error-for="duracion"></p>
+                </div>
+                <div>
+                  <label for="integrantes" class={label}>N.º de integrantes <Fragment set:html={req} /></label>
+                  <input id="integrantes" name="integrantes" type="number" inputmode="numeric" min="1" max="200" step="1" required class={input} aria-describedby="integrantes-hint" />
+                  <p id="integrantes-hint" class={hint}>Incluye elenco y equipo técnico que viaja.</p>
+                  <p class={errorCls} data-error-for="integrantes"></p>
+                </div>
+              </div>
+
+              <fieldset>
+                <legend class={label}>Público objetivo principal <Fragment set:html={req} /></legend>
+                <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {PUBLICOS.map((p) => (
+                    <label class={choice}><input type="radio" name="publico" value={p} required class="accent-brand-accent" /> {p}</label>
+                  ))}
+                </div>
+                <p class={errorCls} data-error-for="publico"></p>
+              </fieldset>
+            </fieldset>
+
+            <!-- 3. Condiciones -->
+            <fieldset class="space-y-6">
+              <legend class={legend}>3. Condiciones</legend>
+              <div>
+                <label for="honorario" class={label}>Honorario bruto solicitado (pesos chilenos) <Fragment set:html={req} /></label>
+                <input id="honorario" name="honorario" type="text" inputmode="numeric" required maxlength="15" placeholder="350000" class={input} aria-describedby="honorario-hint" />
+                <p id="honorario-hint" class={hint}>Monto total bruto por función (antes de impuestos), solo números. Si es una propuesta sin costo, escribe 0.</p>
+                <p class={errorCls} data-error-for="honorario"></p>
+              </div>
+              <div>
+                <label for="tecnicos" class={label}>Requerimientos técnicos</label>
+                <textarea id="tecnicos" name="tecnicos" rows="4" maxlength={MAX.tecnicos} class={input} aria-describedby="tecnicos-hint"></textarea>
+                <p id="tecnicos-hint" class={hint}>Sonido, iluminación, escenario, tiempo de montaje, camarines u otros. Si tienes rider, agrégalo en la sección siguiente.</p>
+                <p class={errorCls} data-error-for="tecnicos"></p>
+              </div>
+              <fieldset>
+                <legend class={label}>Disponibilidad <Fragment set:html={req} /></legend>
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {DISPONIBILIDAD.map((d) => (
+                    <label class={choice}><input type="radio" name="disponibilidad" value={d} required class="accent-brand-accent" /> {d}</label>
+                  ))}
+                </div>
+                <p class={hint}>Las funciones son los viernes. En julio no hay programación.</p>
+                <p class={errorCls} data-error-for="disponibilidad"></p>
+              </fieldset>
+            </fieldset>
+
+            <!-- 4. Material -->
+            <fieldset class="space-y-6">
+              <legend class={legend}>4. Material de apoyo</legend>
+              <p class="text-sm text-brand-white/65">Pega los enlaces (YouTube, Vimeo, Google Drive, Instagram, sitio web…). Asegúrate de que estén abiertos para quien tenga el enlace.</p>
+              <div>
+                <label for="linkVideo" class={label}>Enlace a video</label>
+                <input id="linkVideo" name="linkVideo" type="url" inputmode="url" maxlength={MAX.link} placeholder="https://" class={input} />
+                <p class={errorCls} data-error-for="linkVideo"></p>
+              </div>
+              <div>
+                <label for="linkRedes" class={label}>Redes sociales o sitio web</label>
+                <input id="linkRedes" name="linkRedes" type="url" inputmode="url" maxlength={MAX.link} placeholder="https://" class={input} />
+                <p class={errorCls} data-error-for="linkRedes"></p>
+              </div>
+              <div>
+                <label for="linkDossier" class={label}>Dossier o rider técnico</label>
+                <input id="linkDossier" name="linkDossier" type="url" inputmode="url" maxlength={MAX.link} placeholder="https://" class={input} />
+                <p class={errorCls} data-error-for="linkDossier"></p>
+              </div>
+              <div>
+                <label for="canal" class={label}>¿Cómo supiste de esta convocatoria?</label>
+                <select id="canal" name="canal" class={input}>
+                  <option value="">Selecciona una opción</option>
+                  {CANALES.map((c) => <option value={c}>{c}</option>)}
+                </select>
+                <p class={errorCls} data-error-for="canal"></p>
+                <div class="mt-4 hidden" data-show-when="canal=Otro">
+                  <label for="canalOtro" class={label}>Cuéntanos cómo</label>
+                  <input id="canalOtro" name="canalOtro" type="text" maxlength={MAX.canalOtro} class={input} />
+                  <p class={errorCls} data-error-for="canalOtro"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 5. Datos personales -->
+            <fieldset class="space-y-6">
+              <legend class={legend}>5. Tus datos personales</legend>
+              <div class="space-y-3 rounded-3xl border border-brand-white/10 bg-brand-bg/70 p-6 text-sm leading-relaxed text-brand-white/75">
+                <p class="text-sm text-brand-white/75">
+                  <strong class="text-brand-white">Responsable:</strong> Corporación Cultural y Social Arte y Vida de Coelemu, RUT 65.153.724-K,
+                  Pedro León Gallo 547, Coelemu, Región de Ñuble.
+                </p>
+                <p class="text-sm text-brand-white/75">
+                  <strong class="text-brand-white">Para qué usamos tus datos:</strong> evaluar tu propuesta para la temporada 2027 de Reactivemos
+                  el Teatro y contactarte sobre ella. Solo si lo autorizas abajo, también para avisarte de futuras convocatorias de la Corporación.
+                </p>
+                <p class="text-sm text-brand-white/75">
+                  <strong class="text-brand-white">Quién accede:</strong> solo el equipo de Arte y Vida. No vendemos ni cedemos tus datos. Se guardan
+                  en Google Workspace y el sitio funciona en Vercel, servicios que pueden almacenar información fuera de Chile.
+                </p>
+                <p class="text-sm text-brand-white/75">
+                  <strong class="text-brand-white">Por cuánto tiempo:</strong> hasta el 31 de diciembre de 2029 o hasta que pidas su eliminación, lo que
+                  ocurra primero.
+                </p>
+                <p class="text-sm text-brand-white/75">
+                  <strong class="text-brand-white">Tus derechos:</strong> puedes pedir acceso, corrección, eliminación, oposición, portabilidad o
+                  bloqueo de tus datos, y retirar tu consentimiento, escribiendo a
+                  <a class="text-brand-accent underline-offset-4 hover:underline" href="mailto:corpo@arteyvida.cl">corpo@arteyvida.cl</a>.
+                  Más detalles en nuestra <a class="text-brand-accent underline-offset-4 hover:underline" href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.
+                </p>
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-brand-white/85">
+                  <input type="checkbox" name="consentimiento" value="si" required class="mt-1 h-5 w-5 shrink-0 accent-brand-accent" />
+                  <span>
+                    <Fragment set:html={req} /> He leído la información anterior y la
+                    <a class="text-brand-accent underline-offset-4 hover:underline" href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>, y
+                    <strong class="text-brand-white">autorizo a Arte y Vida a tratar mis datos personales</strong> para evaluar esta propuesta y contactarme sobre ella.
+                  </span>
+                </label>
+                <p class={errorCls} data-error-for="consentimiento"></p>
+              </div>
+              <div>
+                <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-brand-white/85">
+                  <input type="checkbox" name="contactoFuturo" value="si" class="mt-1 h-5 w-5 shrink-0 accent-brand-accent" />
+                  <span>(Opcional) Quiero que me avisen de futuras convocatorias y programaciones de Arte y Vida.</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="space-y-4 border-t border-brand-white/10 pt-8">
+              <p id="form-message" class="hidden rounded-2xl border border-brand-primary/60 bg-brand-primary/10 p-4 text-sm text-brand-white" role="alert"></p>
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent px-8 py-4 text-sm font-black uppercase tracking-[0.16em] text-brand-bg transition-all hover:bg-brand-white disabled:cursor-wait disabled:opacity-60"
+              >
+                <span data-label>Enviar propuesta</span>
+              </button>
+            </div>
+          </form>
+        </>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-control:focus,
+  .form-control:focus-visible {
+    outline: none;
+    border-color: var(--color-brand-accent);
+    box-shadow: 0 0 0 3px rgba(254, 209, 0, 0.25);
+  }
+
+  .form-control[aria-invalid='true'] {
+    border-color: var(--color-brand-primary);
+  }
+
+  select.form-control option {
+    background: var(--color-brand-bg);
+    color: var(--color-brand-white);
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--color-brand-accent);
+    background: rgba(254, 209, 0, 0.08);
+    color: var(--color-brand-white);
+  }
+
+  .choice:has(input:focus-visible) {
+    box-shadow: 0 0 0 3px rgba(254, 209, 0, 0.35);
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#catastro-form');
+
+  if (form) {
+    const message = document.querySelector<HTMLElement>('#form-message')!;
+    const success = document.querySelector<HTMLElement>('#form-success')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const buttonLabel = button.querySelector<HTMLElement>('[data-label]')!;
+
+    // Muestra el campo "¿Cuál?" solo cuando se elige "Otro".
+    const conditionals = Array.from(form.querySelectorAll<HTMLElement>('[data-show-when]'));
+    const syncConditionals = () => {
+      for (const block of conditionals) {
+        const [name, value] = block.dataset.showWhen!.split('=');
+        const field = form.elements.namedItem(name) as RadioNodeList | HTMLSelectElement | null;
+        const visible = field?.value === value;
+        block.classList.toggle('hidden', !visible);
+        block.querySelectorAll('input').forEach((el) => {
+          if (name === 'disciplina') el.required = visible;
+        });
+      }
+    };
+    form.addEventListener('change', syncConditionals);
+    syncConditionals();
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      message.classList.add('hidden');
+    };
+
+    const showErrors = (errors: Record<string, string>) => {
+      let first: HTMLElement | null = null;
+      for (const [name, text] of Object.entries(errors)) {
+        const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+        if (slot) slot.textContent = text;
+        const fields = form.querySelectorAll<HTMLElement>(`[name="${name}"]`);
+        fields.forEach((field) => field.setAttribute('aria-invalid', 'true'));
+        if (!first && fields[0]) first = fields[0];
+      }
+      (first as HTMLElement | null)?.focus();
+    };
+
+    // Revisión en el navegador, con los mismos mensajes simples (el servidor vuelve a revisar todo).
+    const localCheck = (): Record<string, string> => {
+      const errors: Record<string, string> = {};
+      for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+        if (!el.name || !el.willValidate || el.validity.valid || errors[el.name]) continue;
+        if (el.type === 'checkbox') errors[el.name] = 'Para enviar tu propuesta necesitamos tu consentimiento.';
+        else if (el.validity.valueMissing) errors[el.name] = el.type === 'radio' || el.tagName === 'SELECT' ? 'Selecciona una opción.' : 'Este campo es obligatorio.';
+        else if (el.validity.typeMismatch && el.type === 'email') errors[el.name] = 'Revisa el formato del correo.';
+        else if (el.validity.typeMismatch && el.type === 'url') errors[el.name] = 'Revisa el enlace (debe comenzar con https://).';
+        else errors[el.name] = 'Revisa este campo.';
+      }
+      return errors;
+    };
+
+    // Completa "https://" si la persona pegó el enlace sin él.
+    form.querySelectorAll<HTMLInputElement>('input[type="url"]').forEach((el) =>
+      el.addEventListener('blur', () => {
+        const v = el.value.trim();
+        if (v && !/^https?:\/\//i.test(v)) el.value = `https://${v}`;
+      }),
+    );
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const errors = localCheck();
+      if (Object.keys(errors).length > 0) {
+        message.textContent = 'Revisa los campos marcados.';
+        message.classList.remove('hidden');
+        showErrors(errors);
+        return;
+      }
+
+      button.disabled = true;
+      buttonLabel.textContent = 'Enviando…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const result = await response.json().catch(() => ({ ok: false, message: 'Respuesta inesperada del servidor.' }));
+
+        if (result.ok) {
+          form.remove();
+          success.classList.remove('hidden');
+          success.focus();
+          success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        message.textContent = result.message ?? 'No pudimos enviar el formulario.';
+        message.classList.remove('hidden');
+        if (result.errors) showErrors(result.errors);
+        else message.focus?.();
+      } catch {
+        message.textContent = 'No hay conexión. Revisa tu internet e inténtalo de nuevo; tus respuestas siguen aquí.';
+        message.classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+        buttonLabel.textContent = 'Enviar propuesta';
+      }
+    });
+  }
+</script>

@@ -16,3 +16,7 @@ output
 .env*
 TCULTURA_API_KEY.txt
 **/TCULTURA_API_KEY.txt
+
+# Respuestas de formularios en local y script de Google (no son parte del sitio)
+.local-forms
+apps-script

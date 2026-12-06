@@ -12,7 +12,7 @@
 export const FORM_ID = 'catastro-elencos';
 
 /** Cambia esta versión cada vez que cambie el texto de consentimiento o la política de privacidad. */
-export const PRIVACY_NOTICE_VERSION = 'catastro-elencos-2026-12-v1';
+export const PRIVACY_NOTICE_VERSION = 'catastro-elencos-2026-12-v2';
 
 export const ORIGENES = ['Local (Coelemu)', 'Regional (Ñuble)', 'Nacional'] as const;
 

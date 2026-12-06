@@ -1,30 +1,187 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+/**
+ * Texto aprobado (diciembre 2026).
+ * Si en el futuro se vuelve a revisar, cambiar DRAFT a true muestra el aviso
+ * de borrador y las marcas "Por confirmar". Al publicar cambios, actualizar LAST_UPDATED.
+ */
+const DRAFT = false;
+const LAST_UPDATED = 'diciembre de 2026';
+
+const h2 = 'pt-6 text-2xl font-semibold leading-tight md:text-3xl';
+const p = 'leading-relaxed text-brand-white/75';
+const li = 'leading-relaxed text-brand-white/75';
+const a = 'text-brand-accent underline-offset-4 hover:underline';
 ---
 
-<Layout title="Privacidad">
-
-
+<Layout title="Privacidad" description="Cómo la Corporación Cultural y Social Arte y Vida trata los datos personales que recibe a través de su sitio web.">
   <section class="min-h-screen bg-brand-bg pb-20 pt-20 text-brand-white lg:pt-24">
     <div class="mx-auto max-w-[760px] space-y-6 px-6 sm:px-10">
+      {DRAFT && (
+        <div class="rounded-3xl border-2 border-brand-accent bg-brand-accent/10 p-6" role="note">
+          <p class="text-sm font-black uppercase tracking-[0.2em] text-brand-accent">Borrador · pendiente de revisión legal</p>
+          <p class="mt-2 text-sm text-brand-white/80">
+            Este texto todavía no está aprobado. Los puntos marcados como <span class="review">Por confirmar</span> requieren revisión antes de publicarse.
+          </p>
+        </div>
+      )}
+
       <p class="text-xs font-black uppercase tracking-[0.3em] text-brand-secondary">Privacidad</p>
-      <h1 class="text-4xl font-black leading-tight md:text-5xl">Política de privacidad del sitio.</h1>
-      <p class="leading-relaxed text-brand-white/75">
-        Este sitio presenta información institucional y enlaces externos a plataformas como Google Forms, Google Drive,
-        TCULTURA, Mercado Pago, Instagram, YouTube y WhatsApp. Cada uno de esos servicios aplica sus propias políticas
-        de privacidad cuando decides usarlos.
+      <h1 class="text-4xl font-black leading-tight md:text-5xl">Política de privacidad y tratamiento de datos personales.</h1>
+      <p class="text-sm text-brand-white/55">Última actualización: {LAST_UPDATED}.</p>
+
+      <p class={p}>
+        En Arte y Vida cuidamos los datos personales de artistas, participantes y públicos. Esta política explica qué datos recibimos a
+        través de este sitio, para qué los usamos, quién puede verlos y cómo puedes ejercer tus derechos. La elaboramos conforme a la
+        Ley 19.628 sobre protección de la vida privada y aplicamos desde ya los principios y derechos de la Ley 21.719, que la reemplaza.
+        {DRAFT && <span class="review">Por confirmar: fecha de entrada en vigencia de la Ley 21.719 (según la Ley 21.855, 15 de octubre de 2027)</span>}
       </p>
-      <p class="leading-relaxed text-brand-white/75">
-        Arte y Vida no solicita registro obligatorio dentro de este sitio. Si nos escribes por correo, WhatsApp o
-        formularios externos, los datos entregados se usan exclusivamente para responder tu solicitud, coordinar
-        actividades o gestionar inscripciones relacionadas con la corporación.
+
+      <h2 class={h2}>1. Quién es responsable de tus datos</h2>
+      <p class={p}>
+        <strong class="text-brand-white">Corporación Cultural y Social Arte y Vida de Coelemu</strong>, RUT 65.153.724-K, con domicilio en
+        Pedro León Gallo 547, Coelemu, Región de Ñuble, Chile. Contacto para cualquier asunto sobre datos personales:
+        <a class={a} href="mailto:corpo@arteyvida.cl">corpo@arteyvida.cl</a>.
       </p>
-      <p class="leading-relaxed text-brand-white/75">
-        Para consultas sobre tratamiento de datos o actualización de información, escribe a
-        <a href="mailto:corpo@arteyvida.cl" class="text-brand-accent hover:text-brand-white">
-          corpo@arteyvida.cl
-        </a>.
+
+      <h2 class={h2}>2. Qué datos recibimos</h2>
+      <p class={p}><strong class="text-brand-white">Formularios propios de este sitio.</strong> Hoy tenemos uno:</p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li class={li}>
+          <strong class="text-brand-white">Catastro de elencos y shows de Reactivemos el Teatro:</strong> nombre del artista o compañía, nombre de
+          la persona de contacto, correo, teléfono, comuna y región, información de la propuesta artística (disciplina, descripción, formato,
+          duración, número de integrantes, público objetivo, requerimientos técnicos y disponibilidad), honorario solicitado, enlaces a
+          material de apoyo y cómo supiste de la convocatoria. Registramos además la fecha de envío y tu respuesta a las casillas de consentimiento.
+        </li>
+      </ul>
+      <p class={p}>
+        No pedimos datos sensibles (como salud, origen étnico, creencias u orientación sexual). Si una propuesta incluye a niñas, niños o
+        adolescentes, solo pedimos los datos de la persona adulta responsable.
+      </p>
+      <p class={p}>
+        <strong class="text-brand-white">Contacto directo.</strong> Si nos escribes por correo o WhatsApp, usamos los datos que nos entregues
+        solo para responderte y coordinar lo que solicites.
+      </p>
+      <p class={p}>
+        <strong class="text-brand-white">Servicios externos.</strong> Algunos enlaces del sitio llevan a plataformas de terceros, como
+        TCULTURA (reservas de entradas), Google Forms (algunas inscripciones a talleres), Mercado Pago, Instagram, YouTube y WhatsApp. Cuando
+        las usas, cada una aplica su propia política de privacidad.
+      </p>
+
+      <h2 class={h2}>3. Para qué usamos tus datos y con qué base</h2>
+      <ul class="list-disc space-y-2 pl-6">
+        <li class={li}>
+          <strong class="text-brand-white">Evaluar tu propuesta</strong> para la programación de Reactivemos el Teatro y
+          <strong class="text-brand-white">contactarte sobre ella</strong>. Base: tu consentimiento, que entregas al marcar la casilla
+          obligatoria del formulario.
+        </li>
+        <li class={li}>
+          <strong class="text-brand-white">Avisarte de futuras convocatorias y programaciones</strong> de la Corporación, solo si marcas la
+          casilla opcional correspondiente. Puedes retirar este permiso cuando quieras.
+        </li>
+        <li class={li}>
+          Elaborar <strong class="text-brand-white">estadísticas generales</strong> (por ejemplo, cuántas propuestas llegaron por disciplina o
+          región) para informar a la comunidad y a nuestros financistas. Estas cifras nunca identifican a personas.
+        </li>
+      </ul>
+      <p class={p}>No vendemos, arrendamos ni cedemos tus datos a terceros, ni los usamos para publicidad.</p>
+
+      <h2 class={h2}>4. Quién puede ver tus datos</h2>
+      <p class={p}>
+        Solo el equipo de Arte y Vida que participa en la gestión de la convocatoria. Para operar, usamos dos proveedores que procesan los
+        datos por cuenta nuestra y bajo nuestras instrucciones:
+      </p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li class={li}><strong class="text-brand-white">Google (Google Workspace):</strong> almacena las respuestas en una planilla con acceso restringido al equipo.</li>
+        <li class={li}><strong class="text-brand-white">Vercel:</strong> aloja este sitio y procesa el envío del formulario. No guarda una copia de las respuestas.</li>
+      </ul>
+      <p class={p}>
+        Estos proveedores pueden almacenar o procesar información fuera de Chile, principalmente en Estados Unidos. Ambos cuentan con
+        condiciones contractuales de protección de datos.
+        {DRAFT && <span class="review">Por confirmar: revisar los acuerdos de tratamiento de datos (DPA) de Google Workspace y Vercel y si la transferencia internacional requiere alguna mención o garantía adicional</span>}
+      </p>
+      <p class={p}>
+        Solo compartiremos datos con autoridades cuando una ley o una orden judicial lo exija. Si tu propuesta es seleccionada, podremos
+        compartir con la Municipalidad de Coelemu, socia de Reactivemos el Teatro, los datos necesarios para coordinar la función.
+        {DRAFT && <span class="review">Por confirmar: si efectivamente se comparten datos con la Municipalidad y cuáles</span>}
+      </p>
+
+      <h2 class={h2}>5. Por cuánto tiempo los guardamos</h2>
+      <p class={p}>
+        Conservamos los datos del catastro de elencos <strong class="text-brand-white">hasta el 31 de marzo de 2028 o, si marcaste la casilla
+        opcional para recibir futuras convocatorias, hasta el 31 de diciembre de 2029. En ambos casos, o hasta que pidas su eliminación, lo que ocurra
+        primero</strong>. Cumplido ese plazo, los eliminamos o los anonimizamos para fines estadísticos.
+      </p>
+
+      <h2 class={h2}>6. Tus derechos</h2>
+      <p class={p}>En cualquier momento puedes pedirnos:</p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li class={li}><strong class="text-brand-white">Acceso:</strong> saber qué datos tuyos tenemos y cómo los usamos.</li>
+        <li class={li}><strong class="text-brand-white">Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+        <li class={li}><strong class="text-brand-white">Supresión:</strong> eliminar tus datos.</li>
+        <li class={li}><strong class="text-brand-white">Oposición:</strong> que dejemos de usarlos para un fin determinado.</li>
+        <li class={li}><strong class="text-brand-white">Portabilidad:</strong> recibir tus datos en un formato de uso común, como una planilla.</li>
+        <li class={li}><strong class="text-brand-white">Bloqueo:</strong> suspender temporalmente su uso mientras se resuelve una solicitud.</li>
+        <li class={li}><strong class="text-brand-white">Retirar tu consentimiento</strong>, sin que eso afecte lo realizado antes de retirarlo.</li>
+      </ul>
+      <p class={p}>
+        Para ejercerlos, escribe a <a class={a} href="mailto:corpo@arteyvida.cl">corpo@arteyvida.cl</a> con el asunto "Datos personales",
+        indicando tu nombre y qué necesitas. Podemos pedirte información adicional para confirmar tu identidad. Responderemos dentro de 30
+        días corridos. Es gratis.
+        {DRAFT && <span class="review">Por confirmar: plazo legal de respuesta y posibilidad de prórroga según la Ley 21.719</span>}
+      </p>
+      <p class={p}>
+        Si consideras que no respondimos adecuadamente, podrás recurrir a la Agencia de Protección de Datos Personales una vez que entre en
+        funcionamiento.
+      </p>
+
+      <h2 class={h2}>7. Cómo protegemos tus datos</h2>
+      <ul class="list-disc space-y-2 pl-6">
+        <li class={li}>El sitio usa conexión cifrada (HTTPS) en todas sus páginas.</li>
+        <li class={li}>Las respuestas se guardan en una planilla a la que solo accede el equipo autorizado, con cuentas institucionales.</li>
+        <li class={li}>La conexión entre el sitio y la planilla está protegida con una clave secreta que no es pública.</li>
+        <li class={li}>Pedimos solo los datos necesarios para cada finalidad.</li>
+      </ul>
+      <p class={p}>
+        Si ocurriera un incidente de seguridad que afecte tus datos, lo informaremos a las personas afectadas y a la autoridad cuando
+        corresponda.
+      </p>
+
+      <h2 class={h2}>8. Cookies y contenido incrustado</h2>
+      <p class={p}>
+        Este sitio no usa cookies propias de publicidad ni de seguimiento. Algunas páginas muestran contenido de YouTube o Instagram, y esos
+        servicios pueden instalar sus propias cookies cuando se cargan.
+        {DRAFT && <span class="review">Por confirmar: revisar si se agrega alguna herramienta de analítica antes de publicar</span>}
+      </p>
+
+      <h2 class={h2}>9. Cambios a esta política</h2>
+      <p class={p}>
+        Si agregamos nuevos formularios (por ejemplo, inscripciones a talleres o encuestas de públicos) o cambiamos cómo tratamos los datos,
+        actualizaremos esta página y su fecha de actualización. Si el cambio afecta una finalidad para la que ya diste tu consentimiento, te
+        lo pediremos nuevamente.
       </p>
     </div>
   </section>
 </Layout>
+
+<style>
+  .review {
+    display: block;
+    margin-top: 0.75rem;
+    border-left: 3px solid var(--color-brand-accent);
+    background: rgba(254, 209, 0, 0.08);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-brand-accent);
+  }
+
+  span.review:first-child,
+  .rounded-3xl .review {
+    display: inline;
+    margin: 0;
+    padding: 0.1rem 0.4rem;
+    border-left: 0;
+  }
+</style>

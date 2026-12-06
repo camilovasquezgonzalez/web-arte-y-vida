@@ -33,3 +33,6 @@ output/
 __pycache__/
 *.pyc
 .env.*
+
+# Respuestas de formularios guardadas en local (datos personales de prueba)
+.local-forms/

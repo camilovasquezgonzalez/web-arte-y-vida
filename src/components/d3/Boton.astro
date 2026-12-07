@@ -1,0 +1,92 @@
+---
+/**
+ * Botón de la Dirección 3. Es un <a> si recibe href y un <button> si no.
+ * Variantes: el color de un programa, 'tinta' (sobre fondo claro) o 'contorno-crema' (sobre fondo oscuro).
+ * En páginas que convierten (agenda, inscripción, reserva) usa siempre una variante sólida.
+ */
+import '../../styles/tokens.css';
+import '../../styles/fuentes.css';
+import { programaPorNombre, type ClavePrograma } from '../../lib/programas-d3';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  href?: string;
+  /** Clave o nombre de programa; tiene prioridad sobre `variante`. */
+  programa?: ClavePrograma | string;
+  variante?: 'tinta' | 'contorno-crema';
+  tipo?: 'button' | 'submit' | 'reset';
+  /** Marca el enlace como externo (abre en la misma pestaña, pero lo indica con ↗). */
+  externo?: boolean;
+  class?: string;
+}
+
+const { href, programa, variante = 'tinta', tipo = 'button', externo = false, class: claseExtra, ...resto } = Astro.props;
+const prog = programaPorNombre(programa);
+const fondo = prog ? prog.color : variante === 'tinta' ? 'var(--tinta)' : 'transparent';
+const texto = prog ? prog.textoEncima : variante === 'tinta' ? 'var(--papel)' : 'var(--crema)';
+const clases = ['boton', !prog && variante === 'contorno-crema' && 'boton--contorno', claseExtra];
+---
+{href ? (
+  <a href={href} class:list={clases} style={`--boton-fondo:${fondo};--boton-texto:${texto}`} {...resto}>
+    <slot />{externo && <span aria-hidden="true">↗</span>}
+  </a>
+) : (
+  <button type={tipo} class:list={clases} style={`--boton-fondo:${fondo};--boton-texto:${texto}`} {...(resto as Record<string, unknown>)}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .boton {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 16px 26px;
+    border: 2px solid var(--boton-fondo);
+    border-radius: var(--radio-boton);
+    background: var(--boton-fondo);
+    color: var(--boton-texto);
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .boton--contorno {
+    border-color: var(--crema);
+  }
+  .boton:hover {
+    filter: brightness(0.92);
+  }
+  .boton--contorno:hover {
+    background: var(--crema);
+    color: var(--oscuro);
+    filter: none;
+  }
+  .boton:active {
+    transform: translateY(1px);
+  }
+  .boton:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--papel);
+  }
+  .boton--contorno:focus-visible {
+    outline-color: var(--crema);
+    box-shadow: 0 0 0 3px var(--oscuro);
+  }
+  .boton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boton { transition: none; }
+    .boton:active { transform: none; }
+  }
+</style>

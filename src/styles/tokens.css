@@ -1,0 +1,39 @@
+/*
+ * Tokens de la Dirección 3 «Archivo con color».
+ * Fuente: docs/diseno-d3/DISENO.md. No cambies un valor aquí sin cambiarlo allá.
+ *
+ * Etapa 2: solo lo importan los componentes de src/components/d3/.
+ * En la etapa 3 se importará en src/layouts/Layout.astro.
+ */
+:root {
+  --papel: #F4EEE4;       /* fondo general */
+  --tarjeta: #FFFFFF;
+  --tinta: #1B1A16;       /* texto principal */
+  --tinta-suave: #4A473E; /* texto secundario */
+  --borde: #BDB4A4;       /* bordes de campos */
+  --oscuro: #14201A;      /* solo portada, Memoria, pie, encabezados internos */
+  --foto-fondo: #2A2E22;  /* fondo mientras carga el video o la foto */
+  --crema: #F4EEE4;       /* texto sobre oscuro */
+
+  /* Programas */
+  --formarte: #B8461F;
+  --educultura: #E0A526;
+  --memoria: #22508F;
+  --accion-futuro: #3F6E35;
+  --teatro: #57287A;
+
+  /* Acentos de texto sobre fondo oscuro */
+  --formarte-claro: var(--formarte);
+  --educultura-claro: #E0A526;
+  --memoria-claro: #8FB0E0;
+  --accion-futuro-claro: #A8C79A;
+
+  /* Formas */
+  --radio-tarjeta: 18px;
+  --radio-boton: 999px;
+
+  /* Tipografía (fuentes en src/styles/fuentes.css) */
+  --fuente-titulo: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --fuente-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}

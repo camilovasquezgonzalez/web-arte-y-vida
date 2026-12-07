@@ -1,0 +1,49 @@
+---
+/**
+ * Etiqueta de programa: Inter 13 px, 700, mayúscula, en el color del programa.
+ * Sobre foto (`sobreFoto`) va en píldora rellena. EduCultura también va en píldora
+ * sobre fondo claro, porque el ocre como texto no alcanza contraste AA (1.9:1 sobre papel).
+ * Si el programa no se reconoce, no muestra nada.
+ */
+import '../../styles/tokens.css';
+import '../../styles/fuentes.css';
+import { programaPorNombre, type ClavePrograma } from '../../lib/programas-d3';
+
+interface Props {
+  programa?: ClavePrograma | string | null;
+  sobreFoto?: boolean;
+  class?: string;
+}
+
+const { programa, sobreFoto = false, class: claseExtra } = Astro.props;
+const prog = programaPorNombre(programa);
+const pildora = sobreFoto || (prog && !prog.legibleSobreClaro);
+---
+{prog && (
+  <span
+    class:list={['etiqueta', pildora && 'etiqueta--pildora', claseExtra]}
+    style={`--etiqueta-color:${prog.color};--etiqueta-texto:${prog.textoEncima}`}
+  >{prog.nombre}</span>
+)}
+
+<style>
+  .etiqueta {
+    display: inline-block;
+    align-self: flex-start;
+    justify-self: start;
+    width: fit-content;
+    color: var(--etiqueta-color);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .etiqueta--pildora {
+    padding: 6px 12px;
+    border-radius: var(--radio-boton);
+    background: var(--etiqueta-color);
+    color: var(--etiqueta-texto);
+  }
+</style>

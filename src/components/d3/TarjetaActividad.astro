@@ -1,0 +1,183 @@
+---
+/**
+ * Tarjeta de actividad de la Dirección 3. Recibe el mismo CulturalEvent que EventCard
+ * (datos de Tcultura y actividades locales), así que no necesita fuentes de datos nuevas.
+ *
+ * Foto de 220 px arriba, con la fecha en una caja del color del programa (mes en Mono y día
+ * en Fraunces), etiqueta de programa, título en Fraunces de 24 px, lugar y hora, y un botón
+ * del color del programa. La lógica de inscripción es la misma de EventCard.
+ */
+import '../../styles/tokens.css';
+import '../../styles/fuentes.css';
+import type { CulturalEvent } from '../../types/event';
+import { EVENT_TIME_ZONE, formatEventDate } from '../../lib/events';
+import { programaPorNombre, type ClavePrograma } from '../../lib/programas-d3';
+import Boton from './Boton.astro';
+import EtiquetaPrograma from './EtiquetaPrograma.astro';
+
+interface Props {
+  event: CulturalEvent;
+  /** Fuerza el programa cuando el evento no lo trae (por ejemplo, Tcultura de Reactivemos el Teatro). */
+  programa?: ClavePrograma | string;
+  /** Nivel del título según la página (por defecto h3). */
+  nivelTitulo?: 'h2' | 'h3' | 'h4';
+}
+
+const { event, programa, nivelTitulo: Titulo = 'h3' } = Astro.props;
+const prog = programaPorNombre(programa) ?? programaPorNombre(event.program);
+
+const inicio = new Date(event.startDate);
+const mes = new Intl.DateTimeFormat('es-CL', { timeZone: EVENT_TIME_ZONE, month: 'short' })
+  .format(inicio).replace('.', '').toUpperCase();
+const dia = new Intl.DateTimeFormat('es-CL', { timeZone: EVENT_TIME_ZONE, day: 'numeric' }).format(inicio);
+
+const closed = /agotad|cancelad|finalizad|cerrad/i.test(event.status);
+const href = event.registrationUrl || event.detailUrl;
+const label = event.registrationUrl && !closed ? 'Inscribirme' : 'Ver actividad';
+const lugar = [event.venue, event.locality].filter(Boolean).join(' · ');
+const cajaFondo = prog?.color ?? 'var(--tinta)';
+const cajaTexto = prog?.textoEncima ?? 'var(--papel)';
+---
+<article class="tarjeta-actividad">
+  <div class="foto">
+    {event.image && <img src={event.image} alt="" loading="lazy" decoding="async" width="640" height="220" />}
+    <time class="fecha" datetime={event.startDate} style={`--caja-fondo:${cajaFondo};--caja-texto:${cajaTexto}`}>
+      <span class="sr-only">{formatEventDate(event.startDate)}</span>
+      <span class="mes" aria-hidden="true">{mes}</span>
+      <span class="dia" aria-hidden="true">{dia}</span>
+    </time>
+  </div>
+  <div class="cuerpo">
+    {prog && <EtiquetaPrograma programa={prog.clave} />}
+    <Titulo class="titulo">{event.title}</Titulo>
+    <dl class="datos">
+      {lugar && <div><dt class="sr-only">Lugar</dt><dd>{lugar}</dd></div>}
+      <div><dt class="sr-only">Hora</dt><dd class="mono">{event.time} h</dd></div>
+      {event.free === true && <div><dt class="sr-only">Valor</dt><dd>Gratuita</dd></div>}
+      {closed && <div><dt class="sr-only">Estado</dt><dd>{event.status}</dd></div>}
+    </dl>
+    <div class="accion">
+      {href ? (
+        <>
+          <Boton
+            href={href}
+            programa={prog?.clave}
+            externo
+            aria-label={`${label}: ${event.title}. Servicio externo: ${event.source.label}`}
+          >{label}</Boton>
+          <p class="fuente">Servicio externo · {event.source.label}</p>
+        </>
+      ) : (
+        <p class="fuente">{event.free ? 'Actividad gratuita.' : 'Próximamente más información.'}</p>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .tarjeta-actividad {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radio-tarjeta);
+    background: var(--tarjeta);
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    overflow-wrap: anywhere;
+  }
+  .foto {
+    position: relative;
+    height: 220px;
+    background: var(--foto-fondo);
+  }
+  .foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fecha {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 64px;
+    padding: 8px 10px 10px;
+    border-radius: 12px;
+    background: var(--caja-fondo);
+    color: var(--caja-texto);
+    text-align: center;
+  }
+  .mes {
+    font-family: var(--fuente-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .dia {
+    font-family: var(--fuente-titulo);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 22px 24px;
+  }
+  .titulo {
+    margin: 0;
+    color: var(--tinta);
+    font-family: var(--fuente-titulo);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .datos {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .datos dd {
+    margin: 0;
+  }
+  .mono {
+    font-family: var(--fuente-mono);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .accion {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .fuente {
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: 13px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

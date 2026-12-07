@@ -1,0 +1,12 @@
+/*
+ * Fuentes de la Dirección 3, instaladas con Fontsource (sin Google Fonts).
+ * Los nombres de familia son 'Fraunces Variable', 'Inter Variable' e 'IBM Plex Mono',
+ * distintos de la 'Fraunces' de Google Fonts que usa hoy el sitio, para no alterar nada
+ * mientras conviven. Cada archivo se divide por alfabeto (unicode-range): el navegador
+ * solo descarga el latino.
+ */
+@import '@fontsource-variable/fraunces/wght.css';        /* títulos, cifras: 300–400 */
+@import '@fontsource-variable/fraunces/wght-italic.css'; /* citas */
+@import '@fontsource-variable/inter/wght.css';           /* texto, botones, menú */
+@import '@fontsource/ibm-plex-mono/500.css';             /* fechas, horarios, créditos */
+@import '@fontsource/ibm-plex-mono/500-italic.css';      /* nombres científicos */

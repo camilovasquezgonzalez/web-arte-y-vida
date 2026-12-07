@@ -1,6 +1,13 @@
 ---
+/**
+ * Pie · Dirección 3 «Archivo con color» (etapa 3a).
+ * Mantiene todos los enlaces del pie anterior (ver docs/rutas-actuales.md);
+ * los que coinciden con el menú usan su mismo nombre.
+ */
+import { aliados } from '../data/aliados';
+
 const groups = [
-  { title: 'Explora', links: [['Agenda', '/agenda'], ['Proyectos', '/proyectos'], ['Arte y Vida TV', '/arte-y-vida-tv'], ['Noticias', '/noticias']] },
+  { title: 'Explora', links: [['Agenda', '/agenda'], ['Programas', '/proyectos'], ['Escucha y mira', '/arte-y-vida-tv'], ['Noticias', '/noticias']] },
   { title: 'Institución', links: [['Nosotros', '/nosotros'], ['Nuestra historia', '/nuestra-historia'], ['Socios y socias', '/socios'], ['Transparencia', '/transparencia'], ['Contacto', '/contacto']] },
   { title: 'Participa', links: [['Amig@s de Arte y Vida', '/amigos']] },
   { title: 'Redes', links: [['Instagram', 'https://www.instagram.com/corparteyvida'], ['Facebook', 'https://www.facebook.com/@corparteyvida'], ['YouTube', 'https://www.youtube.com/@corparteyvida']] },
@@ -11,12 +18,35 @@ const groups = [
     <div class="footer-grid">
       <div class="footer-about">
         <img src="/blanco-scaled.webp" alt="Arte y Vida" width="130" height="52" loading="lazy" />
-        <h2>Corporación Arte y Vida</h2>
+        <h2 class="footer-name">Corporación Arte y Vida</h2>
         <p>Impulsamos experiencias artísticas, culturales y comunitarias que fortalecen el encuentro y la vida en el territorio.</p>
         <address>Pedro León Gallo 547<br />Coelemu, Región de Ñuble, Chile<br /><a href="mailto:corpo@arteyvida.cl">corpo@arteyvida.cl</a></address>
       </div>
       {groups.map(group => <nav aria-label={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></nav>)}
     </div>
+  </div>
+
+  <section class="footer-allies" aria-labelledby="footer-allies-title">
+    <div class="footer-inner">
+      <h2 id="footer-allies-title">Alianzas</h2>
+      <ul>
+        {aliados.map(aliado => (
+          <li>
+            <img
+              src={aliado.src}
+              alt={aliado.nombre}
+              class:list={['ally-logo', { 'ally-logo--oscurecer': aliado.enClaro === 'oscurecer' }]}
+              style={`--escala:${aliado.escala ?? 1}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer-inner">
     <div class="footer-bottom">
       <p>© {new Date().getFullYear()} Corporación Cultural y Social Arte y Vida.</p>
       <div><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></div>
@@ -24,18 +54,88 @@ const groups = [
   </div>
 </footer>
 <style>
-  .site-footer { border-top: 1px solid #f3f1eb26; background: #050505; padding-block: 56px 24px; font-size: 14px; }
+  .site-footer {
+    background: var(--oscuro);
+    color: #dcd3c3;
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-top: 64px;
+  }
   .footer-inner { max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
-  .footer-grid { display: grid; gap: 32px 24px; }
-  h2 { font-family: var(--font-sans); color: #fed100; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
-  .footer-about img { width: 130px; height: 52px; object-fit: contain; margin-bottom: 24px; }
-  .footer-about p, address { max-width: 34ch; color: #cfc8be; line-height: 1.8; }
+  .footer-grid { display: grid; gap: 32px 24px; padding-bottom: 48px; }
+
+  h2 {
+    font-family: var(--fuente-texto);
+    color: var(--crema);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .footer-about img { width: 130px; height: 52px; object-fit: contain; margin-bottom: 20px; }
+  .footer-about h2.footer-name {
+    font-family: var(--fuente-titulo);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    margin-bottom: 12px;
+  }
+  .footer-about p, address { max-width: 36ch; color: #dcd3c3; line-height: 1.6; }
   address { font-style: normal; margin-top: 16px; }
+
   ul { list-style: none; margin: 0; padding: 0; }
-  a { display: inline-flex; align-items: center; min-height: 44px; color: #cfc8be; overflow-wrap: anywhere; }
-  a:hover { color: #fed100; text-decoration: underline; text-underline-offset: 4px; }
-  .footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid #f3f1eb26; display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #dcd3c3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border-radius: 4px;
+  }
+  a:hover { color: var(--crema); text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; box-shadow: none; }
+
+  /* Franja de aliados sobre fondo claro */
+  .footer-allies { background: var(--papel); color: var(--tinta); padding-block: 28px; }
+  .footer-allies h2 { color: var(--tinta-suave); margin-bottom: 16px; }
+  .footer-allies ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .footer-allies li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    padding: 16px 18px;
+    background: var(--tarjeta);
+    border-radius: 12px;
+  }
+  .ally-logo { max-height: 60px; width: 100%; object-fit: contain; transform: scale(var(--escala, 1)); }
+  .ally-logo--oscurecer { filter: brightness(0); opacity: 0.82; }
+
+  .footer-bottom {
+    padding-block: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .footer-bottom p { color: #dcd3c3; margin: 0; }
   .footer-bottom > div { display: flex; gap: 24px; }
-  @media (min-width: 640px) { .footer-inner { padding-inline: 40px; } .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-about { grid-column: 1 / -1; } }
-  @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.8fr 1fr 1.15fr 1.2fr .8fr; } .footer-about { grid-column: auto; } .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+  @media (min-width: 640px) {
+    .footer-inner { padding-inline: 32px; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-about { grid-column: 1 / -1; }
+    .footer-allies ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid { grid-template-columns: 1.8fr 1fr 1.15fr 1.2fr .8fr; }
+    .footer-about { grid-column: auto; }
+    .footer-allies ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
 </style>

@@ -1,0 +1,212 @@
+---
+/**
+ * BloqueArchivo de la Dirección 3: grilla de 12 columnas sobre fondo oscuro, con dos fotos
+ * asimétricas y su crédito en Mono, más una cita en Fraunces 300.
+ * Las fotos aparecen al hacer scroll (IntersectionObserver + CSS), salvo con movimiento reducido
+ * o sin JavaScript, donde se ven desde el principio.
+ */
+import '../../styles/tokens.css';
+import '../../styles/fuentes.css';
+import Boton from './Boton.astro';
+
+interface Foto {
+  src: string;
+  alt: string;
+  credito: string;
+}
+
+interface Props {
+  kicker: string;
+  titulo: string;
+  texto: string;
+  cita: string;
+  boton: { href: string; texto: string };
+  fotos: [Foto, Foto];
+}
+
+const { kicker, titulo, texto, cita, boton, fotos } = Astro.props;
+---
+<section class="archivo" aria-labelledby="archivo-titulo" data-archivo>
+  <div class="grilla">
+    <div class="intro">
+      <p class="kicker">{kicker}</p>
+      <h2 id="archivo-titulo">{titulo}</h2>
+      <p class="texto">{texto}</p>
+      <Boton href={boton.href} class="boton-archivo" style="--boton-fondo:var(--crema);--boton-texto:var(--oscuro)">{boton.texto}</Boton>
+    </div>
+    <figure class="foto foto--grande" data-aparece>
+      <img src={fotos[0].src} alt={fotos[0].alt} loading="lazy" decoding="async" />
+      <figcaption>{fotos[0].credito}</figcaption>
+    </figure>
+    <figure class="foto foto--chica" data-aparece>
+      <img src={fotos[1].src} alt={fotos[1].alt} loading="lazy" decoding="async" />
+      <figcaption>{fotos[1].credito}</figcaption>
+    </figure>
+    <blockquote class="cita" data-aparece>
+      <p>«{cita}»</p>
+      <footer>Misión de Arte y Vida</footer>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .archivo {
+    background: var(--oscuro);
+    color: var(--crema);
+    font-family: var(--fuente-texto);
+  }
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 104px 32px;
+    box-sizing: border-box;
+  }
+  .intro {
+    grid-column: 1 / 6;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--memoria-claro);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(36px, 4.2vw, 58px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .texto {
+    margin: 0;
+    color: #DCD3C3;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .intro :global(.boton.boton-archivo:focus-visible) {
+    outline-color: var(--crema);
+    box-shadow: 0 0 0 3px var(--oscuro);
+  }
+  .foto {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--foto-fondo);
+  }
+  .foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .foto figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 14px 12px;
+    background: linear-gradient(0deg, rgba(20, 32, 26, 0.9), rgba(20, 32, 26, 0));
+    color: #EDE5D6;
+    font-family: var(--fuente-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .foto--grande {
+    grid-column: 7 / 13;
+    height: 340px;
+  }
+  .foto--chica {
+    grid-column: 2 / 6;
+    height: 240px;
+  }
+  .cita {
+    grid-column: 7 / 12;
+    align-self: center;
+    margin: 0;
+  }
+  .cita p {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(28px, 2.8vw, 36px);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+  .cita footer {
+    margin-top: 14px;
+    color: #DCD3C3;
+    font-family: var(--fuente-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Aparición al hacer scroll: solo si el script la activó. */
+  .archivo[data-animar] [data-aparece] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .archivo[data-animar] [data-aparece].visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 899px) {
+    .grilla {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 72px 20px;
+    }
+    .intro,
+    .foto--grande,
+    .foto--chica,
+    .cita {
+      grid-column: 1 / -1;
+    }
+    .foto--grande {
+      height: 260px;
+    }
+    .foto--chica {
+      width: 78%;
+      height: 200px;
+      justify-self: end;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .archivo[data-animar] [data-aparece] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const movimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!movimiento.matches && 'IntersectionObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-archivo]').forEach((bloque) => {
+      bloque.dataset.animar = '';
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visible');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+      bloque.querySelectorAll('[data-aparece]').forEach((el) => observador.observe(el));
+    });
+  }
+</script>

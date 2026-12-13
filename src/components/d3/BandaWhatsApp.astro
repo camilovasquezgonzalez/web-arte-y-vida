@@ -1,0 +1,65 @@
+---
+/**
+ * Bloque dentro de la página que reemplaza a la ventana emergente de WhatsApp en Inicio.
+ * Una sola acción: sumarse al grupo de programación (el mismo enlace de WhatsAppCommunity.astro).
+ * No pide ni guarda datos personales.
+ */
+import '../../styles/tokens.css';
+import '../../styles/fuentes.css';
+import Boton from './Boton.astro';
+
+const grupoUrl = 'https://chat.whatsapp.com/L0G6EQCsFi1H5V2vxCCiZS';
+---
+<section class="banda-whatsapp" aria-labelledby="whatsapp-titulo">
+  <div class="texto">
+    <h2 id="whatsapp-titulo">Siempre hay algo esta semana, y es gratis.</h2>
+    <p>Recibe la programación en el grupo de WhatsApp de Arte y Vida. Solo información de actividades culturales.</p>
+  </div>
+  <Boton
+    href={grupoUrl}
+    programa="accion-futuro"
+    target="_blank"
+    rel="noreferrer"
+    externo
+    aria-label="Sumarme al grupo de programación en WhatsApp (se abre en otra pestaña)"
+  >Sumarme al grupo</Boton>
+</section>
+
+<style>
+  .banda-whatsapp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 56px 32px;
+    box-sizing: border-box;
+    border-bottom: 1.5px solid var(--tinta);
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+  }
+  .texto {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  p {
+    margin: 8px 0 0;
+    color: var(--tinta-suave);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  @media (max-width: 767px) {
+    .banda-whatsapp {
+      padding: 48px 20px;
+    }
+  }
+</style>

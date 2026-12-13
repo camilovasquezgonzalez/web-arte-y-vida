@@ -11,9 +11,11 @@ interface Props {
   title: string;
   description?: string;
   canonical?: string;
+  /** Oculta la ventana emergente de WhatsApp (Inicio la reemplaza por un bloque dentro de la página). */
+  sinWhatsAppFlotante?: boolean;
 }
 
-const { title, description = 'Corporación Cultural y Social Arte y Vida, proyectos artísticos y comunitarios desde Coelemu.', canonical } = Astro.props;
+const { title, description = 'Corporación Cultural y Social Arte y Vida, proyectos artísticos y comunitarios desde Coelemu.', canonical, sinWhatsAppFlotante = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -47,7 +49,7 @@ const { title, description = 'Corporación Cultural y Social Arte y Vida, proyec
     </main>
 
     <SiteFooter />
-    <WhatsAppCommunity />
+    {!sinWhatsAppFlotante && <WhatsAppCommunity />}
   </body>
 </html>
 

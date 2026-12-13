@@ -2,89 +2,72 @@
 export const prerender = false;
 
 import { getCollection } from 'astro:content';
-import HeroVideo from '../components/HeroVideo.astro';
-import InstagramFeed from '../components/InstagramFeed.astro';
-import TculturaAgenda from '../components/TculturaAgenda.astro';
-import YouTubeGallery from '../components/YouTubeGallery.astro';
+import Layout from '../layouts/Layout.astro';
+import PortadaInicio from '../components/d3/PortadaInicio.astro';
+import TarjetaActividad from '../components/d3/TarjetaActividad.astro';
+import TarjetaPrograma from '../components/d3/TarjetaPrograma.astro';
+import BloqueArchivo from '../components/d3/BloqueArchivo.astro';
+import EscuchaYMira from '../components/d3/EscuchaYMira.astro';
+import BandaWhatsApp from '../components/d3/BandaWhatsApp.astro';
+import Boton from '../components/d3/Boton.astro';
 import { formatCategoryLabel } from '../lib/contentLabels';
-import { getInstagramFeed } from '../lib/instagram';
 import { getArchiveProjectByKey } from '../lib/projectArchive';
 import { getAgenda } from '../lib/agenda.server';
-import Layout from '../layouts/Layout.astro';
-import ProgramsSection from '../components/ProgramsSection.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import { programs } from '../data/programs';
+import type { ClavePrograma } from '../lib/programas-d3';
 
-const reactivemosArchive = getArchiveProjectByKey('Reactivemos el teatro 2026');
-const culturaViveArchive = getArchiveProjectByKey('Cultura vive en tu barrio 2024');
-const medioambienteArchive = getArchiveProjectByKey('Fotos para Proyectos medioambientales/2024/Liceo DOR');
+const archivo = (clave: string, respaldo: string) => getArchiveProjectByKey(clave)?.coverImage || respaldo;
 
-const stats = [
-  { value: 11000, prefix: '+', label: 'personas participantes en 2024' },
-  { value: 18, prefix: '', label: 'barrios acompañados' },
-  { value: 13, prefix: '', label: 'comunas alcanzadas' },
-  { value: 250, prefix: '+', label: 'árboles nativos plantados' },
+const reactivemosFoto = archivo('Reactivemos el teatro 2026', '/DSC06842-scaled.webp');
+const culturaViveFoto = archivo('Cultura vive en tu barrio 2024', '/DSC04138-Enhanced-NR-scaled.webp');
+const medioambienteFoto = archivo('Fotos para Proyectos medioambientales/2024/Liceo DOR', '/CVG08164-1-scaled.webp');
+
+const descripcionPortada =
+  'Somos una organización cultural de Coelemu que desarrolla procesos de creación, formación, mediación e investigación desde el Valle del Itata.';
+
+// Descripciones actuales de src/data/programs.ts; InvestigAcción se muestra como «Memoria y Patrimonio».
+const descripcion = (nombre: string) => programs.find((p) => p.name === nombre)?.description ?? '';
+const programasInicio: { clave: ClavePrograma; descripcion: string; foto: string }[] = [
+  { clave: 'formarte', descripcion: descripcion('FormArte'), foto: archivo('Casa Abierta 2024', '/Casa-Abierta-1-1024x683.webp') },
+  { clave: 'educultura', descripcion: descripcion('EduCultura'), foto: archivo('Día de Educultura 2025', '/DSC06842-scaled.webp') },
+  { clave: 'memoria', descripcion: descripcion('InvestigAcción'), foto: archivo('Día de los patrimonios 2025', '/DSC04138-Enhanced-NR-scaled.webp') },
+  { clave: 'accion-futuro', descripcion: descripcion('Acción Futuro'), foto: archivo('Proyectos medioambientales/2025', '/CVG08164-1-scaled.webp') },
 ];
 
-const projects = [
-  {
-    title: 'Reactivemos el Teatro',
-    description:
-      'Cartelera artística gratuita y permanente en el Teatro Municipal de Coelemu, con funciones para distintos públicos.',
-    image: reactivemosArchive?.coverImage ?? '/DSC06842-scaled.webp',
-    href: '/proyectos/2026#reactivemos-el-teatro-2026',
-  },
+const stats = [
+  { valor: '+11.000', texto: 'personas participantes en 2024', color: 'var(--tinta)' },
+  { valor: '18', texto: 'barrios acompañados', color: 'var(--memoria)' },
+  { valor: '13', texto: 'comunas alcanzadas', color: 'var(--formarte)' },
+  { valor: '+250', texto: 'árboles nativos plantados', color: 'var(--accion-futuro)' },
+];
+
+const otrosProyectos = [
   {
     title: 'La Cultura Vive en tu Barrio',
     description:
       'Iniciativa territorial con talleres, documentales, murales y programación comunitaria en barrios de Ñuble.',
-    image: culturaViveArchive?.coverImage ?? '/DSC04138-Enhanced-NR-scaled.webp',
+    image: culturaViveFoto,
     href: '/proyectos/2024#cultura-vive-en-tu-barrio-2024',
   },
   {
     title: 'Arboretum Escolar Nativo',
     description:
       'Proyecto educativo y medioambiental que promueve la flora nativa mediante plantaciones, mediación y trabajo escolar.',
-    image: medioambienteArchive?.coverImage ?? '/CVG08164-1-scaled.webp',
+    image: medioambienteFoto,
     href: '/proyectos/2024',
   },
 ];
 
-const strategicAlliances = [
+const fotosArchivo: [{ src: string; alt: string; credito: string }, { src: string; alt: string; credito: string }] = [
   {
-    name: 'Municipalidad de Coelemu',
-    src: '/alianzas-estrategicas/trimmed/logo-muni-escala-de-grises.webp',
-    tone: 'grayscale',
-    scale: 1.02,
+    src: archivo('FICC 2023', '/DSC04138-Enhanced-NR-scaled.webp'),
+    alt: 'Taller de reconstrucción histórica fotográfica en Coelemu',
+    credito: 'Taller de reconstrucción histórica fotográfica · 2023 · Archivo Arte y Vida',
   },
   {
-    name: 'ELC',
-    src: '/alianzas-estrategicas/trimmed/logo-elc-2025-film---tv-copyright-compliance-2025-blanco.webp',
-    tone: 'white',
-    scale: 0.98,
-  },
-  {
-    name: 'Logo institucional vertical',
-    src: '/alianzas-estrategicas/trimmed/logo_blancovert.webp',
-    tone: 'white',
-    scale: 1.08,
-  },
-  {
-    name: 'Logo institucional horizontal',
-    src: '/alianzas-estrategicas/trimmed/logo_grande_1.webp',
-    tone: 'white',
-    scale: 1.18,
-  },
-  {
-    name: 'Plus Ultra',
-    src: '/alianzas-estrategicas/trimmed/plus-sin-fondo.webp',
-    tone: 'white',
-    scale: 0.84,
-  },
-  {
-    name: 'Sello PAOCC',
-    src: '/alianzas-estrategicas/trimmed/sello-paocc-detalle_mesa-de-trabajo-1-copia-5.webp',
-    tone: 'grayscale',
-    scale: 1.04,
+    src: archivo('Arte y Voz Comunitaria - diagnóstico cultural participativo Coelemu 2024', '/DSC06842-scaled.webp'),
+    alt: 'Vecinas y vecinos en el diagnóstico cultural participativo de Coelemu',
+    credito: 'Arte y Voz Comunitaria · 2024 · Archivo Arte y Vida',
   },
 ];
 
@@ -98,302 +81,557 @@ const posts = (await getCollection('posts'))
 
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=86400');
 
-const [tculturaAgenda, instagramFeed] = await Promise.all([
-  getAgenda(3),
-  getInstagramFeed(),
-]);
+const agenda = await getAgenda(3);
+const agendaAviso = ['partial', 'unavailable'].includes(agenda.status)
+  ? agenda.items.length
+    ? 'La programación puede ampliarse; consulta las novedades en Tcultura.'
+    : 'No pudimos actualizar la programación. Puedes consultar la cartelera en Tcultura.'
+  : null;
+const actualizada = agenda.generatedAt
+  ? new Intl.DateTimeFormat('es-CL', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'America/Santiago',
+    }).format(new Date(agenda.generatedAt))
+  : '';
+
+const fechaNoticia = (fecha: string | Date) =>
+  new Date(fecha).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
 ---
 
-<Layout title="Inicio">
+<Layout title="Inicio" sinWhatsAppFlotante>
+  <div class="inicio">
+    <PortadaInicio
+      videoSrc="/video/video-web-optimized.mp4"
+      poster="/DSC06842-scaled.webp"
+      descripcion={descripcionPortada}
+      eventos={agenda.items}
+      anclaSemana="esta-semana"
+    />
 
-
-  <HeroVideo
-    videoSrc="/video/video-web-optimized.mp4"
-    poster="/DSC06842-scaled.webp"
-    title="Arte y Cultura que transforma comunidades"
-    kicker="Corporación Cultural y Social Arte y Vida"
-    description="Somos una organización cultural de Coelemu que desarrolla procesos de creación, formación, mediación e investigación desde el Valle del Itata."
-    scrollLabel="Ver próximas actividades"
-    scrollTarget="proximas-actividades"
-  />
-
-  <TculturaAgenda items={tculturaAgenda.items} error={['partial', 'unavailable'].includes(tculturaAgenda.status) ? 'La programación puede ampliarse; consulta las novedades en Tcultura.' : null} updatedAt={tculturaAgenda.generatedAt} />
-
-  <ProgramsSection />
-
-  <section id="contenido" aria-labelledby="impacto-heading" class="reveal-section bg-brand-bg text-brand-white">
-    <div class="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
-      <div class="space-y-6 lg:col-span-5">
-        <SectionHeading id="impacto-heading" kicker="Datos de gestión 2024" heading="Nuestro impacto en comunidad" description="Somos una corporación cultural y social que impulsa formación, creación y encuentro comunitario." />
-        <p class="text-base leading-relaxed text-brand-muted">Acompañamos procesos artísticos y comunitarios en distintos territorios de Ñuble, articulando formación, programación cultural y memoria participativa junto a vecinas, vecinos y organizaciones locales.</p>
+    <section id="esta-semana" class="bloque" aria-labelledby="semana-titulo" tabindex="-1">
+      <!-- Ancla anterior de esta sección: se conserva por si alguien la tiene enlazada. -->
+      <div class="encabezado" id="proximas-actividades">
+        <h2 id="semana-titulo">Esta semana en Coelemu</h2>
+        <a class="enlace-seccion" href="/agenda">Ver agenda completa <span aria-hidden="true">→</span></a>
       </div>
+      {agendaAviso && agenda.items.length > 0 && <p class="aviso" role="status">{agendaAviso}</p>}
+      {agenda.items.length > 0 ? (
+        <div class="grilla-actividades">
+          {agenda.items.slice(0, 3).map((event) => <TarjetaActividad event={event} />)}
+        </div>
+      ) : (
+        <div class="vacio">
+          <h3>{agendaAviso ? 'Consulta la programación en Tcultura' : 'No hay próximas actividades confirmadas'}</h3>
+          <p>{agendaAviso ?? 'Puedes revisar las novedades del proyecto Reactivemos el Teatro directamente en Tcultura.'}</p>
+          <Boton href="https://tcultura.com/eventos/?ciudad=336" target="_blank" rel="noreferrer" externo>Ver programación completa</Boton>
+        </div>
+      )}
+      <p class="mono-suave">Última consulta: {actualizada || 'pendiente'}</p>
+    </section>
 
-      <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-7">
-        {stats.map((item) => (
-          <div class="stat-card rounded-3xl border border-brand-white/10 bg-brand-white/5 px-4 py-5 shadow-[0_15px_60px_rgba(0,0,0,0.25)] sm:px-5">
-            <div class="text-xl font-black tracking-tight sm:text-2xl md:text-3xl">
-              <span class="stat-number">{`${item.prefix}${item.value.toLocaleString('es-CL')}`}</span>
-            </div>
-            <div class="mt-2 text-[11px] uppercase leading-tight tracking-[0.14em] text-brand-white/82 sm:text-xs sm:tracking-[0.16em]">{item.label}</div>
+    <section id="programas" class="bloque bloque--sin-arriba" aria-labelledby="programas-titulo">
+      <div class="encabezado">
+        <h2 id="programas-titulo" class="titulo-ancho">Una corporación, cuatro programas, un territorio.</h2>
+        <p class="entrada">Cada programa aporta un verbo. Juntos son lo que hacemos con la comunidad del Valle del Itata.</p>
+      </div>
+      <div class="grilla-programas">
+        {programasInicio.map((p) => <TarjetaPrograma programa={p.clave} descripcion={p.descripcion} foto={p.foto} />)}
+      </div>
+      <a class="enlace-seccion" href="/proyectos">Conoce nuestros proyectos <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="teatro" class="banda-teatro" aria-labelledby="teatro-titulo">
+      <div class="banda-interior">
+        <div class="banda-texto">
+          <p class="kicker-mono">Una iniciativa de Arte y Vida</p>
+          <h2 id="teatro-titulo">Reactivemos el Teatro</h2>
+          <p>Cartelera artística gratuita y permanente en el Teatro Municipal de Coelemu, con funciones para distintos públicos.</p>
+          <div class="acciones">
+            <Boton href="/agenda" style="--boton-fondo:#FFFFFF;--boton-texto:var(--teatro)" class="boton-claro">Ver cartelera</Boton>
+            <Boton href="/proyectos/2026#reactivemos-el-teatro-2026" variante="contorno-crema" class="boton-claro">Conoce el proyecto</Boton>
           </div>
-        ))}
-      </div>
-    </div>
-    <div class="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 pb-6 text-sm text-brand-white/82 sm:px-10 md:flex-row md:items-center md:justify-between">
-      <span>Datos de gestión 2024.</span>
-      <a
-        href="/documentos/memoria-anual-2024-web.pdf"
-        class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent hover:text-brand-white"
-      >
-        Consultar memoria 2024 (PDF)
-        <span class="inline-block h-2.5 w-2.5 rotate-45 border-r border-t border-current"></span>
-      </a>
-    </div>
-  </section>
-
-  <div class="mx-auto max-w-[1280px] px-5 pb-12 sm:px-10">
-    <a href="/memoria-anual-2025" class="inline-flex min-h-12 items-center py-3 text-sm text-brand-muted underline underline-offset-4">También puedes consultar la Memoria Anual 2025</a>
-  </div>
-
-  <section class="reveal-section mission-highlight bg-brand-bg text-brand-white">
-    <div class="mx-auto max-w-[1280px] px-5 py-18 sm:px-10 sm:py-24 lg:py-32">
-      <div class="mission-highlight__frame rounded-[32px] border border-brand-white/10 px-5 py-7 shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:rounded-[40px] md:px-10 md:py-12">
-        <p class="mb-8 text-center text-xs font-black uppercase tracking-[0.24em] text-brand-white/70">Nuestra misión</p>
-        <h2 class="mission-highlight__title">
-          <span class="mission-highlight__unit mission-highlight__unit--white" data-mission-step>Generar</span>
-          <span class="mission-highlight__unit mission-highlight__unit--white" data-mission-step>instancias</span>
-          <span class="mission-highlight__unit" data-mission-step>de</span>
-          <span class="mission-highlight__unit" data-mission-step>encuentro</span>
-          <span class="mission-highlight__chip mission-highlight__chip--gold" data-mission-step>
-            <img src="/DSC06842-scaled.webp" alt="" loading="lazy" />
-          </span>
-          <span class="mission-highlight__unit" data-mission-step>con</span>
-          <span class="mission-highlight__unit mission-highlight__unit--cyan" data-mission-step>el arte</span>
-          <span class="mission-highlight__unit" data-mission-step>y la</span>
-          <span class="mission-highlight__chip mission-highlight__chip--magenta" data-mission-step>
-            <img src="/DSC04138-Enhanced-NR-scaled.webp" alt="" loading="lazy" />
-          </span>
-          <span class="mission-highlight__unit mission-highlight__unit--magenta" data-mission-step>cultura</span>
-        </h2>
-      </div>
-    </div>
-  </section>
-
-
-
-  <section class="reveal-section bg-brand-bg text-brand-white">
-    <div class="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
-      <div class="space-y-4 lg:col-span-4">
-        <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-secondary">Proyectos destacados</p>
-        <h2 class="text-3xl leading-tight">Acciones que mantienen vivo el territorio.</h2>
-        <p class="max-w-sm text-sm leading-relaxed text-brand-white/84">
-          Programación cultural, mediación comunitaria y cuidado medioambiental en distintos puntos de Ñuble.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3 lg:col-span-8">
-        {projects.map((project, index) => (
-          <a
-            href={project.href}
-            class="reveal-card group flex flex-col overflow-hidden rounded-3xl border border-brand-white/10 bg-brand-white/5 shadow-[0_20px_70px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent/60"
-            style={`animation-delay: ${index * 160}ms;`}
-          >
-            <img src={project.image} alt={project.title} class="h-44 w-full object-cover sm:h-40" loading="lazy" />
-            <div class="flex flex-1 flex-col gap-4 px-5 py-6 sm:px-6 sm:py-7">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="text-lg font-bold leading-tight sm:text-xl">{project.title}</h3>
-                <span class="h-2 w-2 rounded-full bg-brand-accent"></span>
-              </div>
-              <p class="flex-1 text-sm leading-relaxed text-brand-white/84">{project.description}</p>
-              <span class="text-xs uppercase tracking-[0.16em] text-brand-accent">Conoce más</span>
-            </div>
-          </a>
-        ))}
-        <div class="flex justify-start md:col-span-3 md:justify-end">
-          <a
-            href="/proyectos"
-            class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-brand-white/84 hover:text-brand-accent"
-          >
-            Ver todos los proyectos
-            <span class="inline-block h-2.5 w-2.5 rotate-45 border-r border-t border-current"></span>
-          </a>
+        </div>
+        <div class="banda-foto">
+          <img src={reactivemosFoto} alt="Función de Reactivemos el Teatro en el Teatro Municipal de Coelemu" loading="lazy" decoding="async" />
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <InstagramFeed feed={instagramFeed.feed} error={instagramFeed.error} updatedAt={instagramFeed.generatedAt} />
-
-  <YouTubeGallery maxVideos={3} />
-
-  <section class="reveal-section bg-brand-white/5 text-brand-white">
-    <div class="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
-      <div class="space-y-4 lg:col-span-4">
-        <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-accent">Noticias</p>
-        <h2 class="text-3xl leading-tight">Historias recientes de Arte y Vida.</h2>
-        <p class="max-w-sm text-sm leading-relaxed text-brand-white/84">
-          Actividades, hitos y procesos que conectan cultura, comunidad y territorio.
-        </p>
+    <section class="bloque" aria-labelledby="proyectos-titulo">
+      <div class="encabezado">
+        <h2 id="proyectos-titulo">Otros proyectos destacados</h2>
+        <a class="enlace-seccion" href="/proyectos">Ver todos los proyectos <span aria-hidden="true">→</span></a>
       </div>
+      <div class="grilla-proyectos">
+        {otrosProyectos.map((proyecto) => (
+          <article class="tarjeta-proyecto">
+            <img src={proyecto.image} alt="" loading="lazy" decoding="async" />
+            <div class="tarjeta-cuerpo">
+              <h3><a href={proyecto.href}>{proyecto.title}</a></h3>
+              <p>{proyecto.description}</p>
+              <span class="tarjeta-mas" aria-hidden="true">Conoce más →</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-      <div class="space-y-4 lg:col-span-8">
-        {posts.map((post, index) => {
+    <section id="contenido" class="bloque bloque--sin-arriba" aria-labelledby="impacto-titulo">
+      <div class="encabezado">
+        <h2 id="impacto-titulo">Lo que se quedó en 2024</h2>
+        <div class="enlaces-impacto">
+          <a class="enlace-seccion" href="/documentos/memoria-anual-2024-web.pdf">Consultar memoria 2024 (PDF) <span aria-hidden="true">→</span></a>
+          <a class="enlace-seccion" href="/memoria-anual-2025">Leer Memoria Anual 2025 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <dl class="cifras">
+        {stats.map((s) => (
+          <div class="cifra">
+            <dt>{s.texto}</dt>
+            <dd style={`color:${s.color}`}>{s.valor}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mono-suave">Datos de gestión 2024.</p>
+    </section>
+
+    <BloqueArchivo
+      kicker="Memoria y Patrimonio · Archivo comunitario"
+      titulo="La historia de Coelemu la cuentan sus barrios."
+      texto="Fotos, relatos y grabaciones de los procesos de memoria que hemos hecho junto a vecinas, vecinos y organizaciones."
+      cita="Generar instancias de encuentro con el arte y la cultura"
+      boton={{ href: '/nuestra-historia', texto: 'Entrar al archivo' }}
+      fotos={fotosArchivo}
+    />
+
+    <EscuchaYMira instagramUrl="https://www.instagram.com/corparteyvida" />
+
+    <section class="bloque bloque--sin-arriba" aria-labelledby="noticias-titulo">
+      <div class="encabezado">
+        <h2 id="noticias-titulo">Historias recientes</h2>
+        <a class="enlace-seccion" href="/noticias">Ver todas las noticias <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grilla-noticias">
+        {posts.map((post) => {
           const rawCats = Array.isArray(post.data.categories) ? post.data.categories : [];
           const cleanCats = rawCats
             .filter((cat) => cat && cat.toLowerCase() !== 'sin-categoria')
             .map((cat) => formatCategoryLabel(cat));
-          const categoriesToShow = cleanCats.length ? cleanCats : [formatCategoryLabel('agenda-cultural')];
+          const categorias = cleanCats.length ? cleanCats : [formatCategoryLabel('agenda-cultural')];
           return (
-            <a
-              href={`/posts/${post._slug}`}
-              class="reveal-card group block overflow-hidden rounded-3xl border border-brand-white/10 bg-brand-bg/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-accent/60"
-              style={`animation-delay: ${index * 120}ms;`}
-            >
-              <img
-                src={post.data.coverImage ?? '/DSC06842-scaled.webp'}
-                alt={post.data.title}
-                class="h-48 w-full object-cover sm:h-44"
-                loading="lazy"
-              />
-              <div class="flex flex-col gap-3 px-5 py-5 sm:px-6">
-                <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <h3 class="text-lg font-bold leading-tight group-hover:text-brand-accent sm:text-xl">{post.data.title}</h3>
-                  <span class="text-xs uppercase tracking-[0.14em] text-brand-white/76">
-                    {new Date(post.data.date).toLocaleDateString('es-CL', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </span>
-                </div>
-                {categoriesToShow.length > 0 && (
-                  <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.14em] text-brand-white/76">
-                    {categoriesToShow.map((cat) => (
-                      <span class="rounded-full border border-brand-white/10 bg-brand-white/5 px-2 py-1">{cat}</span>
-                    ))}
-                  </div>
-                )}
+            <article class="tarjeta-noticia">
+              <img src={post.data.coverImage ?? '/DSC06842-scaled.webp'} alt="" loading="lazy" decoding="async" />
+              <div class="tarjeta-cuerpo">
+                <p class="mono-suave"><time datetime={new Date(post.data.date).toISOString()}>{fechaNoticia(post.data.date)}</time></p>
+                <h3><a href={`/posts/${post._slug}`}>{post.data.title}</a></h3>
+                <ul class="categorias" aria-label="Categorías">
+                  {categorias.map((cat) => <li>{cat}</li>)}
+                </ul>
               </div>
-            </a>
+            </article>
           );
         })}
-
-        <div class="pt-2">
-          <a
-            href="/noticias"
-            class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-brand-white/84 hover:text-brand-accent"
-          >
-            Ver todas las noticias
-            <span class="inline-block h-2.5 w-2.5 rotate-45 border-r border-t border-current"></span>
-          </a>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="reveal-section bg-brand-white/5 text-brand-white">
-    <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-10 sm:py-20 lg:py-28">
-      <div class="overflow-hidden rounded-[36px] border border-brand-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] shadow-[0_20px_70px_rgba(0,0,0,0.28)]">
-        <div class="grid grid-cols-1 gap-0 lg:grid-cols-12">
-          <div class="relative min-h-[260px] bg-brand-bg lg:col-span-5 lg:min-h-[300px]">
-            <img src="/arbol.webp" alt="Programa Amig@s de Arte y Vida" class="absolute inset-0 h-full w-full object-cover opacity-75" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-            <div class="absolute bottom-6 left-6 right-6 space-y-3">
-              <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-accent">Amig@s de Arte y Vida</p>
-              <h2 class="text-3xl leading-tight md:text-4xl">Una comunidad que sostiene la cultura en movimiento.</h2>
-            </div>
-          </div>
-
-          <div class="space-y-6 px-5 py-7 sm:px-6 md:px-8 lg:col-span-7 lg:px-10 lg:py-10">
-            <p class="max-w-3xl text-base leading-relaxed text-brand-white/88 md:text-lg">
-              Tu aporte ayuda a fortalecer la programación artística, los talleres, la circulación territorial y las
-              acciones comunitarias que impulsamos durante el año.
-            </p>
-
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {[
-                'Funciones y actividades gratuitas para la comunidad.',
-                'Procesos formativos y espacios de encuentro cultural.',
-                'Memoria, producción y continuidad de proyectos territoriales.',
-              ].map((item, index) => (
-                <div
-                  class="reveal-card rounded-3xl border border-brand-white/10 bg-brand-bg/55 px-5 py-5 text-sm leading-relaxed text-brand-white/84"
-                  style={`animation-delay: ${120 + index * 80}ms;`}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-
-            <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <a
-                href="/amigos#impacto"
-                class="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-black uppercase tracking-[0.18em] text-brand-bg shadow-[0_15px_50px_rgba(254,209,0,0.3)] transition-transform duration-300 hover:translate-y-[-2px]"
-              >
-                Conoce el programa
-              </a>
-              <a
-                href="/amigos#planes"
-                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-brand-white/15 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-brand-white transition-colors hover:border-brand-accent/70 hover:text-brand-accent"
-              >
-                Quiero apoyar
-              </a>
-            </div>
+    <section class="banda-amigos" aria-labelledby="amigos-titulo">
+      <div class="banda-interior">
+        <div class="banda-texto">
+          <p class="kicker-amigos">Amig@s de Arte y Vida</p>
+          <h2 id="amigos-titulo">Lo que hacemos juntos, se queda.</h2>
+          <p>
+            Tu aporte ayuda a fortalecer la programación artística, los talleres, la circulación territorial y las
+            acciones comunitarias que impulsamos durante el año.
+          </p>
+          <ul class="aportes">
+            <li>Funciones y actividades gratuitas para la comunidad.</li>
+            <li>Procesos formativos y espacios de encuentro cultural.</li>
+            <li>Memoria, producción y continuidad de proyectos territoriales.</li>
+          </ul>
+          <div class="acciones">
+            <Boton href="/amigos#planes">Quiero apoyar</Boton>
+            <Boton href="/amigos#impacto" class="boton-contorno-tinta" style="--boton-fondo:transparent;--boton-texto:var(--tinta)">Conoce el programa</Boton>
           </div>
         </div>
+        <div class="banda-foto">
+          <img src="/arbol.webp" alt="Programa Amig@s de Arte y Vida" loading="lazy" decoding="async" />
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="reveal-section bg-brand-bg text-brand-white">
-    <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-10 sm:py-20 lg:py-28">
-      <div class="mb-10 max-w-2xl space-y-4">
-        <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-secondary">Alianzas estratégicas</p>
-        <h2 class="text-3xl leading-tight md:text-4xl">Organizaciones que hacen posible ampliar nuestro alcance.</h2>
-        <p class="text-sm leading-relaxed text-brand-white/84 md:text-base">
-          Estas colaboraciones fortalecen la circulación cultural, la formación artística y el trabajo territorial que
-          sostenemos junto a las comunidades.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
-        {strategicAlliances.map((alliance, index) => (
-          <div
-            class="reveal-card alliance-card flex min-h-[132px] items-center justify-center rounded-[28px] border border-brand-white/10 bg-brand-white/[0.04] px-4 py-6 shadow-[0_18px_60px_rgba(0,0,0,0.24)] sm:min-h-[150px] sm:px-6 sm:py-8"
-            style={`animation-delay: ${index * 90}ms;`}
-          >
-            <img
-              src={alliance.src}
-              alt={alliance.name}
-              class:list={['alliance-logo', alliance.tone === 'white' ? 'alliance-logo--white' : 'alliance-logo--grayscale']}
-              style={`--alliance-scale: ${alliance.scale ?? 1};`}
-              loading="lazy"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+    <BandaWhatsApp />
+  </div>
 </Layout>
 
-<style is:global>
-  .alliance-logo {
-    max-height: 88px;
-    width: 100%;
-    object-fit: contain;
-    transform: scale(var(--alliance-scale, 1));
+<style>
+  .inicio {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
   }
-  .alliance-logo--white { filter: grayscale(1) brightness(0) invert(1); }
-  .alliance-logo--grayscale { filter: grayscale(1) brightness(1.15) contrast(1.05); }
-  .mission-highlight__unit { color: var(--mission-active-color, #F3F1EB); opacity: 1; }
-  .mission-highlight__chip { opacity: 1; transform: none; filter: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto !important; }
-    main *, main *::before, main *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
+  .bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 88px 32px;
+    box-sizing: border-box;
+    scroll-margin-top: var(--site-header-height, 73px);
+  }
+  .bloque:focus {
+    outline: none;
+  }
+  .bloque--sin-arriba {
+    padding-top: 0;
+  }
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .titulo-ancho {
+    max-width: 680px;
+  }
+  .entrada {
+    max-width: 400px;
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .enlace-seccion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--tinta);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .enlace-seccion:hover {
+    color: var(--formarte);
+  }
+  .inicio a:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+  }
+  .mono-suave {
+    margin: 0;
+    color: var(--tinta-suave);
+    font-family: var(--fuente-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .aviso {
+    margin: 0;
+    padding: 14px 18px;
+    border-left: 4px solid var(--educultura);
+    border-radius: 8px;
+    background: var(--tarjeta);
+    color: var(--tinta);
+    font-size: 16px;
+  }
+
+  /* Esta semana */
+  .grilla-actividades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+  }
+  .vacio {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border-radius: var(--radio-tarjeta);
+    background: var(--tarjeta);
+  }
+  .vacio h3 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: 28px;
+    font-weight: 400;
+  }
+  .vacio p {
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: 17px;
+  }
+
+  /* Programas */
+  .grilla-programas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+
+  /* Bandas de color (teatro y amigos) */
+  .banda-teatro {
+    background: var(--teatro);
+    color: #FFFFFF;
+  }
+  .banda-amigos {
+    background: var(--educultura);
+    color: var(--tinta);
+  }
+  .banda-interior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 88px 32px;
+    box-sizing: border-box;
+  }
+  .banda-texto {
+    display: flex;
+    flex: 1 1 460px;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+  .banda-texto h2 {
+    font-size: clamp(44px, 5.4vw, 76px);
+    font-weight: 350;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .banda-amigos .banda-texto h2 {
+    font-size: clamp(40px, 4.4vw, 60px);
+    line-height: 1;
+  }
+  .banda-texto > p {
+    max-width: 540px;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .kicker-mono {
+    margin: 0;
+    color: #E2CCF0;
+    font-family: var(--fuente-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .kicker-amigos {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .banda-teatro :global(.boton.boton-claro) {
+    border-color: #FFFFFF;
+  }
+  .banda-teatro :global(.boton.boton-claro:focus-visible) {
+    outline-color: #FFFFFF;
+    box-shadow: 0 0 0 3px var(--teatro);
+  }
+  .banda-amigos :global(.boton.boton-contorno-tinta) {
+    border-color: var(--tinta);
+  }
+  .banda-amigos :global(.boton.boton-contorno-tinta:hover) {
+    background: var(--tinta);
+    color: var(--papel);
+    filter: none;
+  }
+  .banda-amigos :global(.boton:focus-visible) {
+    box-shadow: 0 0 0 3px var(--educultura);
+  }
+  .banda-foto {
+    flex: 1 1 400px;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--foto-fondo);
+  }
+  .banda-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .aportes {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  /* Tarjetas blancas: proyectos y noticias */
+  .grilla-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .grilla-noticias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .tarjeta-proyecto,
+  .tarjeta-noticia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radio-tarjeta);
+    background: var(--tarjeta);
+    overflow-wrap: anywhere;
+  }
+  .tarjeta-proyecto img,
+  .tarjeta-noticia img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: var(--foto-fondo);
+  }
+  .tarjeta-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 22px 24px;
+  }
+  .tarjeta-cuerpo h3 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .tarjeta-cuerpo h3 a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  /* Toda la tarjeta es clicable, pero el enlace real es el título. */
+  .tarjeta-cuerpo h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .tarjeta-proyecto:hover h3 a,
+  .tarjeta-noticia:hover h3 a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .tarjeta-proyecto:focus-within,
+  .tarjeta-noticia:focus-within {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+  }
+  .inicio .tarjeta-cuerpo h3 a:focus-visible {
+    outline: none;
+  }
+  .tarjeta-cuerpo p {
+    margin: 0;
+    color: var(--tinta-suave);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .tarjeta-mas {
+    margin-top: auto;
+    font-weight: 700;
+  }
+  .categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .categorias li {
+    padding: 5px 10px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-boton);
+    color: var(--tinta-suave);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Impacto */
+  .enlaces-impacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin: 0;
+    border-top: 1.5px solid var(--tinta);
+  }
+  .cifra {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 24px 24px 0 0;
+  }
+  .cifra dd {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(56px, 6vw, 72px);
+    font-weight: 350;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .cifra dt {
+    color: var(--tinta-suave);
+    font-size: 17px;
+  }
+
+  @media (max-width: 767px) {
+    .bloque {
+      padding: 64px 20px;
     }
+    .bloque--sin-arriba {
+      padding-top: 0;
+    }
+    .banda-interior {
+      gap: 32px;
+      padding: 64px 20px;
+    }
+    .banda-texto > p {
+      font-size: 17px;
+    }
+  }
+</style>
+
+<style is:global>
+  /* global.css (capa base) pinta títulos en blanco y párrafos en gris para el fondo oscuro de antes.
+     En Inicio heredan el color de su sección. Especificidad cero: cualquier clase lo sobrescribe. */
+  :where(.inicio) :where(h1, h2, h3, h4, h5, h6, p, dt, dd, li) {
+    color: inherit;
   }
 </style>

@@ -20,18 +20,20 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
   class?: string;
 }
 
-const { href, programa, variante = 'tinta', tipo = 'button', externo = false, class: claseExtra, ...resto } = Astro.props;
+const { href, programa, variante = 'tinta', tipo = 'button', externo = false, class: claseExtra, style: estiloExtra, ...resto } = Astro.props;
 const prog = programaPorNombre(programa);
 const fondo = prog ? prog.color : variante === 'tinta' ? 'var(--tinta)' : 'transparent';
 const texto = prog ? prog.textoEncima : variante === 'tinta' ? 'var(--papel)' : 'var(--crema)';
+// Un `style` propio se suma al final, así puede ajustar --boton-fondo y --boton-texto.
+const estilo = `--boton-fondo:${fondo};--boton-texto:${texto};${typeof estiloExtra === 'string' ? estiloExtra : ''}`;
 const clases = ['boton', !prog && variante === 'contorno-crema' && 'boton--contorno', claseExtra];
 ---
 {href ? (
-  <a href={href} class:list={clases} style={`--boton-fondo:${fondo};--boton-texto:${texto}`} {...resto}>
+  <a href={href} class:list={clases} style={estilo} {...resto}>
     <slot />{externo && <span aria-hidden="true">↗</span>}
   </a>
 ) : (
-  <button type={tipo} class:list={clases} style={`--boton-fondo:${fondo};--boton-texto:${texto}`} {...(resto as Record<string, unknown>)}>
+  <button type={tipo} class:list={clases} style={estilo} {...(resto as Record<string, unknown>)}>
     <slot />
   </button>
 )}

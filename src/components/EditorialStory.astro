@@ -159,4 +159,13 @@ const formattedDate = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 
     .story-contents ol { grid-template-columns: 1fr; }
     .story-copy :global(h2) { margin-top: 2.6rem; }
   }
+  /* Encuadre editorial de la portada del balance, sin modificar el archivo original. */
+  .story-cover img[src="/noticias/reactivemos-balance-2026/TERRITORIOS_CREATIVOS-89.webp"] {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 5;
+    object-fit: cover;
+    object-position: 50% 86%;
+  }
 </style>

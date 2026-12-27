@@ -71,14 +71,14 @@ La programación reunió 21 funciones de cine, 10 de música, 10 de artes escén
 </figure>
 
 <figure class="story-figure">
-  <img src="/noticias/reactivemos-balance-2026/jaivas-ruta-inf-44.webp" alt="Músicos con sus instrumentos reunidos frente al escenario del teatro" width="2048" height="1365" loading="lazy" decoding="async" />
+  <img src="/noticias/reactivemos-balance-2026/jaivas-ruta-inf-44.webp" alt="Músicos con sus instrumentos reunidos frente al escenario del teatro" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:12 / 5;object-fit:cover;object-position:50% 100%;" />
   <figcaption>Una de las jornadas musicales de la cartelera 2026.</figcaption>
 </figure>
 
 Las infancias y juventudes tuvieron una presencia importante: niñas, niños y adolescentes ocuparon una de cada cuatro entradas del año. En cuatro funciones se completaron las 100 butacas de la sala.
 
 <figure class="story-figure">
-  <img src="/noticias/reactivemos-balance-2026/parchecurita-54.webp" alt="Niñas y niños comparten el escenario con artistas de Parche Curita" width="2048" height="1365" loading="lazy" decoding="async" />
+  <img src="/noticias/reactivemos-balance-2026/parchecurita-54.webp" alt="Niñas y niños comparten el escenario con artistas de Parche Curita" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:8 / 5;object-fit:cover;object-position:50% 55%;" />
   <figcaption>Parche Curita, una experiencia artística compartida con las infancias.</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ Ocho de cada diez asistentes que registraron su comuna viven en Coelemu. El rest
 El público también comenzó a volver. En el año, 201 personas asistieron a más de una función, y tres de cada cuatro de ellas exploraron dos o más disciplinas: quienes llegaron por un concierto, por ejemplo, también pudieron encontrarse con el cine o las artes escénicas.
 
 <figure class="story-figure">
-  <img src="/noticias/reactivemos-balance-2026/react-teatro-elgranacto-37.webp" alt="Público de distintas edades observa una presentación circense al aire libre" width="2048" height="1365" loading="lazy" decoding="async" />
+  <img src="/noticias/reactivemos-balance-2026/react-teatro-elgranacto-37.webp" alt="Público de distintas edades observa una presentación circense al aire libre" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;object-position:50% 70%;" />
   <figcaption>El Gran Acto: artes escénicas y encuentro comunitario en el espacio público.</figcaption>
 </figure>
 
@@ -101,6 +101,10 @@ Entre lo más valorado aparecen las obras y películas, la calidad de los artist
 
 <h2 id="voces">Las voces del público</h2>
 
+Marcelo Pavés valoró el encuentro de artistas y gestores culturales de la comuna:
+
+> «Espero que sea una instancia que se repita año a año y que pueda fortalecerse».
+
 Para Cecilia Retamal, asistente a las funciones, la cercanía y la gratuidad marcaron la diferencia, porque ver un espectáculo en otra ciudad siempre implica un gasto.
 
 > «Saber que uno puede llegar caminando, saber que es gratis y abierto para toda la familia, es algo súper bueno, porque te acerca a todas estas cosas que son difíciles de obtener», comenta.
@@ -110,13 +114,11 @@ Gonzalo Llanos, que es padre, destaca lo vivido en familia y con la comunidad du
 > «Mi hijo se hizo fan de su primera banda en este teatro. He podido ver emocionarse a adultos, niños, jóvenes», relata.
 
 <figure class="story-figure">
-  <img src="/noticias/reactivemos-balance-2026/LUXVANTA-88.webp" alt="Integrantes de una banda conversan con el público desde el escenario del teatro" width="2048" height="1365" loading="lazy" decoding="async" />
+  <img src="/noticias/reactivemos-balance-2026/LUXVANTA-88.webp" alt="Integrantes de una banda conversan con el público desde el escenario del teatro" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:11 / 5;object-fit:cover;object-position:50% 68%;" />
   <figcaption>Conversación entre artistas y público en una jornada musical de Reactivemos el Teatro.</figcaption>
 </figure>
 
 La programación también despertó interés por la identidad local. A una persona del público le provocó «mucha curiosidad por aprender más sobre la historia de Coelemu, sus personajes», mientras que otra, con actores en su familia, vivió la experiencia como «un viaje en el tiempo».
-
-Marcelo Pavés, en tanto, valoró el encuentro de artistas y gestores culturales de la comuna: «Espero que sea una instancia que se repita año a año y que pueda fortalecerse».
 
 <h2 id="aprendizajes">Los aprendizajes para 2027</h2>
 

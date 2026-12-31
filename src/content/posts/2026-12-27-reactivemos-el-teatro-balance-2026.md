@@ -71,7 +71,9 @@ La programación reunió 21 funciones de cine, 10 de música, 10 de artes escén
 </figure>
 
 <figure class="story-figure">
-  <img src="/noticias/reactivemos-balance-2026/jaivas-ruta-inf-44.webp" alt="Músicos con sus instrumentos reunidos frente al escenario del teatro" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:12 / 5;object-fit:cover;object-position:50% 100%;" />
+  <div style="overflow:hidden;border-radius:3px;">
+  <img src="/noticias/reactivemos-balance-2026/jaivas-ruta-inf-44.webp" alt="Músicos con sus instrumentos reunidos frente al escenario del teatro" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:12 / 5;object-fit:cover;object-position:50% 100%;transform:scale(1.14);transform-origin:50% 100%;" />
+  </div>
   <figcaption>Una de las jornadas musicales de la cartelera 2026.</figcaption>
 </figure>
 
@@ -101,15 +103,15 @@ Entre lo más valorado aparecen las obras y películas, la calidad de los artist
 
 <h2 id="voces">Las voces del público</h2>
 
-Marcelo Pavés valoró el encuentro de artistas y gestores culturales de la comuna:
+Una persona participante valoró el encuentro de artistas y gestores culturales de la comuna:
 
 > «Espero que sea una instancia que se repita año a año y que pueda fortalecerse».
 
-Para Cecilia Retamal, asistente a las funciones, la cercanía y la gratuidad marcaron la diferencia, porque ver un espectáculo en otra ciudad siempre implica un gasto.
+Para otra persona asistente a las funciones, la cercanía y la gratuidad marcaron la diferencia, porque ver un espectáculo en otra ciudad siempre implica un gasto.
 
 > «Saber que uno puede llegar caminando, saber que es gratis y abierto para toda la familia, es algo súper bueno, porque te acerca a todas estas cosas que son difíciles de obtener», comenta.
 
-Gonzalo Llanos, que es padre, destaca lo vivido en familia y con la comunidad durante los viernes de teatro.
+Otro testimonio destaca lo vivido en familia y con la comunidad durante los viernes de teatro.
 
 > «Mi hijo se hizo fan de su primera banda en este teatro. He podido ver emocionarse a adultos, niños, jóvenes», relata.
 
